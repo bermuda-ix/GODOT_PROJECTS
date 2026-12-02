@@ -560,7 +560,7 @@ func _on_attack_timer_timeout() -> void:
 		state_machine.dispatch(&"start_chase")
 
 func _on_turret_shoot_bullet() -> void:
-	shoot_handler.shoot_bullet()
+	shoot_handler.shoot_bullet(turret.global_position)
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	if state_machine.get_active_state()==death or state_machine.get_active_state()==dying:

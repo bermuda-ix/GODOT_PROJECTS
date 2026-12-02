@@ -586,8 +586,8 @@ func _on_health_health_depleted() -> void:
 		state_machine.change_active_state(death)
 		
 	
-func _on_turret_shoot_bullet() -> void:
-	shoot_handler.shoot_bullet()
+func _on_turret_shoot_bullet(_spawn_point: Vector2) -> void:
+	shoot_handler.shoot_bullet(_spawn_point)
 
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:

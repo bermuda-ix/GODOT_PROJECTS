@@ -42,15 +42,11 @@ func _physics_process(delta: float) -> void:
 	
 	if actor_dis>(distance-buffer_zone)\
 	and actor_dis<=(distance+buffer_zone):
-		print_debug(actor_dis)
-		print_debug(distance+buffer_zone,", ",distance-buffer_zone)
 		dir=lerp(dir,Vector2.ZERO,delta*agility)
 	elif actor_dis<distance:
 		dir = lerp(dir,-actor.to_local(nav_agent.get_next_path_position()).normalized(), delta*agility)
-		print_debug(dir)
 	else:
 		dir = lerp(dir,actor.to_local(nav_agent.get_next_path_position()).normalized(), delta*agility)
-		print_debug(dir)
 	if chasing_state!=null:
 		chasing_state.chase_speed=cur_speed
 

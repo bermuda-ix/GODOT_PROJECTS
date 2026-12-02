@@ -6,6 +6,9 @@ extends Node
 @export var animation_player : AnimationPlayer
 @export var turret : Turret
 @export var reload_timer : int
+@export_category("Multiple Turrets")
+@export var turrets_multi : Array[Turret]
+@export var ammo_pool : AmmoPoolHandler = null
 var turret_order : int =0
 
 @export var multi_wield : bool = false
@@ -60,6 +63,36 @@ func shoot():
 			else:
 				reload()
 
+#func shoot_multi(_turret := 0) -> void:
+	#if turrets_multi[_turret].infinite_ammo:
+		#turrets_multi[_turret].shoot()
+	#else:
+		#if turrets_multi[_turret].ammo_count>0:
+			#shooting=true
+			#turrets_multi[_turret].shoot()
+			#turrets_multi[_turret].ammo_count-=1
+			#
+		#else:
+			#if not refactored_reloading:
+				#shooting=false
+				#reloading.emit()
+				#
+				#if reload_timer>0:
+					#for i in reload_timer:
+						#animation_player.play("reload")
+						##print_debug(i)
+						#await animation_player.animation_finished
+						#
+						#
+				#else:
+					#animation_player.play("reload")
+					#await animation_player.animation_finished
+					#
+				#reloading_done.emit()
+				#turrets_multi[_turret].ammo_count=turret.max_ammo
+			#else:
+				#reload()
+
 func fire_missile():
 	pass
 
@@ -70,6 +103,14 @@ func shoot_refactor():
 		return
 	turret.shoot()
 	turret.ammo_count-=1
+
+func shoot_multi(_turret := 0) -> void:
+	if ammo_pool.ammo_pool <= 0:
+		animation_player.stop()
+		ammo_empty.emit()
+		return
+	turrets_multi[_turret].shoot()
+	ammo_pool.ammo_pool-=1
 
 func rapid_shoot(_value: int):
 	var i := 0

@@ -9142,10 +9142,11 @@ script = ExtResource("126_a8uhl")
 actor = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
 
-[node name="CHASING" type="LimboState" parent="LimboHSM" unique_id=1587236520 node_paths=PackedStringArray("actor")]
+[node name="CHASING" type="LimboState" parent="LimboHSM" unique_id=1587236520 node_paths=PackedStringArray("actor", "vision_handler")]
 script = ExtResource("127_2m76w")
 actor = NodePath("../..")
 run_anim = "shoot_burst"
+vision_handler = NodePath("../../VisionHandler")
 
 [node name="ReloadState" type="LimboState" parent="LimboHSM" unique_id=696528790 node_paths=PackedStringArray("animation_player", "turret")]
 script = ExtResource("225_brlrt")

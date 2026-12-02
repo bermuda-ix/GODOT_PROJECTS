@@ -8,14 +8,20 @@
 [ext_resource type="Script" uid="uid://cnxm24jqclb68" path="res://Component/health.gd" id="6_o4prm"]
 [ext_resource type="Script" uid="uid://ba6pwl0vfuyp" path="res://Component/stagger.gd" id="7_f8ppy"]
 [ext_resource type="Script" uid="uid://lktwupaed8qy" path="res://Component/functions/FlyingMovementHandler.gd" id="8_6c5sd"]
+[ext_resource type="Script" uid="uid://daqpvgtgudbxg" path="res://Component/projectiles/ammo_handler.gd" id="8_j56ul"]
 [ext_resource type="Script" uid="uid://dgja48rcyj78n" path="res://chars/chasing.gd" id="8_l4854"]
+[ext_resource type="PackedScene" uid="uid://0ug6bp2pmux4" path="res://chars/turret.tscn" id="9_1kt1l"]
 [ext_resource type="Script" uid="uid://dvi5i14hskbgo" path="res://chars/enemies/shooting_bt_state.gd" id="9_d7g4p"]
 [ext_resource type="Script" uid="uid://7qyekh3c2p7r" path="res://Component/functions/Pathfinding/navigation_handler.gd" id="9_rqrgb"]
 [ext_resource type="Script" uid="uid://cyc80ne8pluln" path="res://chars/dying.gd" id="10_6c5sd"]
 [ext_resource type="Script" uid="uid://wkp4a7ybuj21" path="res://Component/functions/VisionHandler.gd" id="10_g7lrn"]
 [ext_resource type="Script" uid="uid://daq7xh1e6l7u6" path="res://chars/idle.gd" id="10_ggeyt"]
 [ext_resource type="Script" uid="uid://c4yno8xy5erif" path="res://chars/death.gd" id="11_on4k2"]
+[ext_resource type="Script" uid="uid://5gt6g8063rb4" path="res://Component/functions/ShootHandler.gd" id="12_j56ul"]
+[ext_resource type="Script" uid="uid://5h8g0n4mebtm" path="res://Component/functions/ShootAttackManager.gd" id="13_1kt1l"]
 [ext_resource type="Script" uid="uid://bet3nodk2voxv" path="res://Component/hurtbox_template.gd" id="13_on4k2"]
+[ext_resource type="PackedScene" uid="uid://cn3nkruqao0wr" path="res://Component/small_bullet_projectile.tscn" id="14_o8o56"]
+[ext_resource type="BehaviorTree" uid="uid://bxakb1j8uax5m" path="res://ai/trees/shooting_bt_state.tres" id="18_o8o56"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0i6qf"]
 atlas = ExtResource("2_uivxb")
@@ -318,8 +324,9 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_v03sq"]
-resource_name = "shoot"
-length = 0.5
+resource_name = "shoot_and_move"
+length = 0.6333333
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -339,18 +346,106 @@ tracks/1/path = NodePath("AnimatedSprite2D:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.2, 0.26666668, 0.33333334, 0.4, 0.46666667, 0.53333336, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [0, 1, 2, 3, 4, 5, 6, 7]
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 0, 1]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShootAttackManager")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.16666667, 0.3, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [0],
+"method": &"shoot_multi"
+}, {
+"args": [0],
+"method": &"shoot_multi"
+}, {
+"args": [0],
+"method": &"shoot_multi"
+}]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShootAttackManager")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.16666667, 0.3, 0.43333337),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [1],
+"method": &"shoot_multi"
+}, {
+"args": [1],
+"method": &"shoot_multi"
+}, {
+"args": [1],
+"method": &"shoot_multi"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_j56ul"]
+resource_name = "shoot_rapid"
+length = 0.16666667
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666666, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [2, 3, 1]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ShootAttackManager")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.03333333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"shoot_refactor"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_1kt1l"]
+resource_name = "shoot_windup"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_gru5j"]
 _data = {
 &"RESET": SubResource("Animation_rqrgb"),
 &"fly": SubResource("Animation_ggeyt"),
 &"idle": SubResource("Animation_g7lrn"),
-&"shoot": SubResource("Animation_v03sq")
+&"shoot_and_move": SubResource("Animation_v03sq"),
+&"shoot_rapid": SubResource("Animation_j56ul"),
+&"shoot_windup": SubResource("Animation_1kt1l")
 }
 
 [sub_resource type="BlackboardPlan" id="BlackboardPlan_rqrgb"]
@@ -359,6 +454,8 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_incat"]
 size = Vector2(50, 27)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o8o56"]
 
 [node name="FlyingEnemyV2" type="CharacterBody2D" unique_id=1309291986]
 script = ExtResource("1_2710r")
@@ -388,13 +485,32 @@ metadata/_custom_type_script = "uid://cnxm24jqclb68"
 script = ExtResource("7_f8ppy")
 metadata/_custom_type_script = "uid://ba6pwl0vfuyp"
 
-[node name="FlyingMovementHandler" type="Node" parent="." unique_id=1670585947 node_paths=PackedStringArray("animated_sprite_2d", "hurt_box", "actor", "chasing_state", "nav_agent")]
+[node name="AmmoPoolHandler" type="Node" parent="." unique_id=765833145]
+script = ExtResource("8_j56ul")
+metadata/_custom_type_script = "uid://daqpvgtgudbxg"
+
+[node name="Turret" parent="." unique_id=2099287433 node_paths=PackedStringArray("ammo_pool_handler") instance=ExtResource("9_1kt1l")]
+position = Vector2(0, 11)
+multi_shot = true
+shoot_speed = 0.05
+shared_ammo = true
+ammo_pool_handler = NodePath("../AmmoPoolHandler")
+
+[node name="TurretSecondary" parent="." unique_id=1324840325 node_paths=PackedStringArray("ammo_pool_handler") instance=ExtResource("9_1kt1l")]
+position = Vector2(30, 3)
+multi_shot = true
+shoot_speed = 0.05
+shared_ammo = true
+ammo_pool_handler = NodePath("../AmmoPoolHandler")
+
+[node name="FlyingMovementHandler" type="Node" parent="." unique_id=1670585947 node_paths=PackedStringArray("animated_sprite_2d", "hurt_box", "actor", "chasing_state", "nav_agent", "vision_handler")]
 script = ExtResource("8_6c5sd")
 animated_sprite_2d = NodePath("../AnimatedSprite2D")
 hurt_box = NodePath("../HurtBox")
 actor = NodePath("..")
 chasing_state = NodePath("../LimboHSM/Chasing")
 nav_agent = NodePath("../NavigationAgent2D")
+vision_handler = NodePath("../VisionHandler")
 active = false
 cur_speed = 120
 metadata/_custom_type_script = "uid://lktwupaed8qy"
@@ -406,14 +522,38 @@ actor = NodePath("..")
 nav_timer = NodePath("../NavTimer")
 metadata/_custom_type_script = "uid://7qyekh3c2p7r"
 
-[node name="VisionHandler" type="Node" parent="." unique_id=1620861921 node_paths=PackedStringArray("actor", "sm", "nav_agent")]
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1068793865]
+
+[node name="VisionHandler" type="Node" parent="." unique_id=1620861921 node_paths=PackedStringArray("actor", "sm", "player_tracking", "world_detector", "nav_agent", "turret")]
 script = ExtResource("10_g7lrn")
 actor = NodePath("..")
 sm = NodePath("../LimboHSM")
 always_on = true
 active = false
+combat_state_active = false
+player_tracking = NodePath("../PlayerTrackerPivot/PlayerTracking")
+world_detector = NodePath("../PlayerTrackerPivot/WorldTracker")
 nav_agent = NodePath("../NavigationAgent2D")
+turret = NodePath("../Turret")
 metadata/_custom_type_script = "uid://wkp4a7ybuj21"
+
+[node name="ShootHandler" type="Node" parent="." unique_id=1598673659 node_paths=PackedStringArray("actor", "turret", "turrets_multi")]
+script = ExtResource("12_j56ul")
+actor = NodePath("..")
+turret = NodePath("../Turret")
+turrets_multi = [NodePath("../Turret"), NodePath("../TurretSecondary")]
+projectile = ExtResource("14_o8o56")
+metadata/_custom_type_script = "uid://5gt6g8063rb4"
+
+[node name="ShootAttackManager" type="Node" parent="." unique_id=1304631289 node_paths=PackedStringArray("actor", "animation_player", "turret", "turrets_multi", "ammo_pool")]
+script = ExtResource("13_1kt1l")
+actor = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
+turret = NodePath("../Turret")
+turrets_multi = [NodePath("../Turret"), NodePath("../TurretSecondary")]
+ammo_pool = NodePath("../AmmoPoolHandler")
+multi_wield = true
+metadata/_custom_type_script = "uid://5h8g0n4mebtm"
 
 [node name="LimboHSM" type="LimboHSM" parent="." unique_id=1747105839]
 
@@ -427,13 +567,20 @@ metadata/_custom_type_script = "uid://daq7xh1e6l7u6"
 script = ExtResource("8_l4854")
 actor = NodePath("../..")
 chase_speed = 120.0
-run_anim = "fly"
+run_anim = "shoot_and_move"
 vision_handler = NodePath("../../VisionHandler")
 metadata/_custom_type_script = "uid://dgja48rcyj78n"
 
-[node name="ShootingBT" type="BTState" parent="LimboHSM" unique_id=1399188373]
+[node name="ShootingBT" type="BTState" parent="LimboHSM" unique_id=1399188373 node_paths=PackedStringArray("turret", "stagger", "health", "shoot_attack_manager", "animation_player", "ammo_pool_handler")]
+behavior_tree = ExtResource("18_o8o56")
 blackboard_plan = SubResource("BlackboardPlan_rqrgb")
 script = ExtResource("9_d7g4p")
+turret = NodePath("../../Turret")
+stagger = NodePath("../../Stagger")
+health = NodePath("../../Health")
+shoot_attack_manager = NodePath("../../ShootAttackManager")
+animation_player = NodePath("../../AnimationPlayer")
+ammo_pool_handler = NodePath("../../AmmoPoolHandler")
 metadata/_custom_type_script = "uid://dvi5i14hskbgo"
 
 [node name="DyingState" type="BTState" parent="LimboHSM" unique_id=1153094993 node_paths=PackedStringArray("actor")]
@@ -455,3 +602,28 @@ metadata/_custom_type_script = "uid://bet3nodk2voxv"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1705689983]
 position = Vector2(5, 1.5)
 shape = SubResource("RectangleShape2D_incat")
+
+[node name="PlayerTrackerPivot" type="Node2D" parent="." unique_id=893370756]
+position = Vector2(0, -32)
+
+[node name="WorldTracker" type="RayCast2D" parent="PlayerTrackerPivot" unique_id=974685610]
+position = Vector2(0, 32)
+hit_from_inside = true
+
+[node name="PlayerTracking" type="ShapeCast2D" parent="PlayerTrackerPivot" unique_id=561504473]
+position = Vector2(0, 32)
+rotation = 9.542022e-05
+shape = SubResource("CapsuleShape2D_o8o56")
+target_position = Vector2(569, 1)
+collision_mask = 2
+
+[node name="DEBUG_TEXT" type="Label" parent="." unique_id=1513727762]
+offset_left = -16.0
+offset_top = -35.0
+offset_right = 24.0
+offset_bottom = -12.0
+text = "TEST"
+
+[connection signal="animation_changed" from="AnimationPlayer" to="." method="_on_animation_player_animation_changed"]
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="player_sighted" from="VisionHandler" to="." method="_on_vision_handler_player_sighted"]

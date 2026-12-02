@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bbkom6a7pabbe"]
 
 [ext_resource type="Script" uid="uid://7qyekh3c2p7r" path="res://Component/functions/Pathfinding/navigation_handler.gd" id="1_2qlkc"]
-[ext_resource type="Script" uid="uid://c7xfj7wyaakpc" path="res://chars/enemies/assault_rifle_soldier.gd" id="1_b8vbm"]
+[ext_resource type="Script" uid="uid://bq51cp6yq1m7n" path="res://chars/enemies/shotgun_soldier.gd" id="1_rcq7j"]
 [ext_resource type="Texture2D" uid="uid://vh8nmxy7sbul" path="res://Art_Components/Enemies/SWAT_1/Dead.png" id="2_nfmhe"]
 [ext_resource type="Texture2D" uid="uid://kxx2q8rt6w6i" path="res://Art_Components/Enemies/SWAT_1/Hurt.png" id="3_b8vbm"]
 [ext_resource type="Shader" uid="uid://d1ksiplmprxb6" path="res://chars/outline_static_v2.gdshader" id="3_q1pon"]
@@ -2659,7 +2659,7 @@ size = Vector2(61, 71)
 [node name="AssaultRifleSoldier" type="CharacterBody2D" unique_id=1122506050 node_paths=PackedStringArray("hitbox") groups=["Enemy", "Persistant"]]
 collision_layer = 16384
 collision_mask = 17
-script = ExtResource("1_b8vbm")
+script = ExtResource("1_rcq7j")
 hitbox = NodePath("HitBox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1259014032]

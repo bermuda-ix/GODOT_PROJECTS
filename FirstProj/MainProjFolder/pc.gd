@@ -631,7 +631,6 @@ func _init_attack_states():
 	attack_state.add_transition(attack_start, heavy_dash_attack, &"heavy_dash_attack")
 	attack_state.add_transition(attack_start, heavy_counter, &"heavy_counter")
 	attack_state.add_transition(attack_start, attack_closer, &"attack_closer")
-	attack_state.add_transition(attack_start, dash_attack, &"dash_attack")
 	attack_state.add_transition(attack_start, slam_start, &"attack_slam")
 	attack_state.add_transition(slam_start, slam_attack, &"slam_end")
 	
@@ -1688,7 +1687,7 @@ func shotgun_shoot() -> void:
 	for i in spread:
 		bullet_dir = rotation_to_direction(_bullet_dirs[i])
 		shoot_handler.bullet_rotation = _bullet_dirs[i]
-		shoot_handler.shoot_bullet()
+		shoot_handler.shoot_bullet(shotty.global_position)
 		
 
 func shotgun_recoil() -> void:

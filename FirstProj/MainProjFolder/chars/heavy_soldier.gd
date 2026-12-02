@@ -577,8 +577,8 @@ func _on_parry_exited() -> void:
 	print_debug("parry exit")
 
 
-func _on_turret_shoot_bullet() -> void:
-	shoot_handler.shoot_bullet()
+func _on_turret_shoot_bullet(_spawn_point: Vector2) -> void:
+	shoot_handler.shoot_bullet(_spawn_point)
 
 
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:

@@ -18462,8 +18462,16 @@ script = ExtResource("230_pbr83")
 actor = NodePath("..")
 player_tracking_active = false
 turret = NodePath("../AnimatedSprite2D/Shotty/Turret")
+spread_shoot = null
+spread_amount = null
+spread_cone = null
 projectile = ExtResource("231_ymji2")
+bullet_scale = null
 bullet_speed = 800.0
+bullet_damage = null
+bullet_rotation = null
+rotation_speed = null
+bullet_tracking_time = null
 metadata/_custom_type_script = "uid://5gt6g8063rb4"
 
 [node name="ReloadTimer" type="Timer" parent="ShootHandler" unique_id=1890707630]

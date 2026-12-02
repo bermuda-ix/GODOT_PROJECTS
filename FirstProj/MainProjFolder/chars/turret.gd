@@ -1,7 +1,7 @@
 extends Node2D
 class_name Turret
 
-signal shoot_bullet()
+signal shoot_bullet(_spawn_point : Vector2)
 
 var player_found : bool = false
 var player : PlayerEntity = null
@@ -16,7 +16,7 @@ var pos = position
 
 @export var ranged_mode : bool = true : set = set_ranged_mode, get = get_ranged_mode
 @export var multi_shot : bool = false : set = set_multi_shot, get = get_multi_shot
-@export var ammo_count : int
+@export var ammo_count : int : set = set_ammo_count
 @export var max_ammo : int
 @export var infinite_ammo : bool
 @export var slow_track : bool = false
@@ -25,8 +25,17 @@ var pos = position
 @export var track := true
 ##Faster tracking closer to 1.0
 @export var tracking_speed := 0.4
+@export_category("shared pool")
+@export var shared_ammo := false
+@export var ammo_pool_handler : AmmoPoolHandler = null
 
 var dist_to_player : get = get_dist_to_player
+
+func set_ammo_count(_value: int) -> void:
+	if shared_ammo:
+		ammo_pool_handler.ammo_pool=_value
+	else:
+		ammo_count=_value
 
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "tracking_speed" and instant_tracking:
@@ -81,14 +90,14 @@ func shoot():
 	if ranged_mode==true:
 		#print_debug("begin shoot")
 		if multi_shot:
-			shoot_bullet.emit()
+			shoot_bullet.emit(global_position)
 		
 		else:
 			if shoot_timer.is_stopped():
 				#print_debug(direction_to_player)
 				shoot_timer.start()
 				#print_debug("shoot")
-				shoot_bullet.emit()
+				shoot_bullet.emit(global_position)
 				
 				
 				#var bullet_inst = bullet.instantiate()

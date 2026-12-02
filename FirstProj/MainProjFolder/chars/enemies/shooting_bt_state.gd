@@ -5,12 +5,18 @@ class_name ShootingBT extends BTState
 @export var health : Health
 @export var shoot_attack_manager : ShootAttackManager = null
 @export var animation_player: AnimationPlayer = null
+@export_category("shared_ammo")
+@export var shared_ammo := false
+@export var ammo_pool_handler : AmmoPoolHandler = null
 
 func _ready() -> void:
 	#blackboard.bind_var_to_property("ammo", turret, "&ammo_count", true)
 	#blackboard.bind_var_to_property("stagger", stagger, "&stagger", true)
 	blackboard.set_var("empty_clip", false)
-	blackboard.set_var("ammo", turret.ammo_count)
+	if shared_ammo:
+		blackboard.set_var("ammo", ammo_pool_handler.ammo_pool)
+	else:
+		blackboard.set_var("ammo", turret.ammo_count)
 	blackboard.set_var("stagger", stagger.stagger)
 	blackboard.set_var("health", health.health)
 	if shoot_attack_manager!=null:
@@ -18,12 +24,13 @@ func _ready() -> void:
 		shoot_attack_manager.reloading_done.connect(_on_shoot_attack_manager_reloading_done)
 
 func _update(delta: float) -> void:
-	blackboard.set_var("ammo", turret.ammo_count)
+	if shared_ammo:
+		blackboard.set_var("ammo", ammo_pool_handler.ammo_pool)
+	else:
+		blackboard.set_var("ammo", turret.ammo_count)
 	blackboard.set_var("stagger", stagger.stagger)
 	blackboard.set_var("health", health.health)
 
-func _debug_var() -> void:
-	print(blackboard.get_var("ammo"))
 
 
 func _on_shoot_attack_manager_reloading_done() -> void:
