@@ -7,9 +7,9 @@ extends LimboState
 @export var tree_active : bool = true
 
 
-
 func _enter() -> void:
 	#actor.state="DEATH"
+	
 	if animation_player!=null:
 		animation_player.play("dead")
 	if "hb_collision" in actor:
@@ -30,5 +30,8 @@ func _update(delta: float) -> void:
 		return
 	else:
 		actor.velocity.x=lerpf(actor.velocity.x, 0, 0.8)
-		print_debug(actor.velocity.x)
-	animation_player.play("dead")
+		#print_debug(actor.velocity.x)
+	#animation_player.play("dead")
+
+func _exit() -> void:
+	pass

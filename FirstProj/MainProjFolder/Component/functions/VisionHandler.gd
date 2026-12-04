@@ -46,6 +46,10 @@ func _process(delta: float) -> void:
 	get_player_relative_loc()
  
 func get_player_relative_loc():
+	if player.global_position.x>actor.global_position.x:
+		player_right=true
+	else:
+		player_right=false
 	if "player_right" in actor:
 		if player.global_position.x>actor.global_position.x:
 			actor.player_right=true
@@ -145,6 +149,9 @@ func turret_face_player() -> void:
 		if turret.position.x>0:
 			turret.position.x*=-1
 
+
+	
+	
 func path_valid() -> bool:
 	if nav_agent==null:
 		return false

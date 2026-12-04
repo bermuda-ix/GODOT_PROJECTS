@@ -339,9 +339,9 @@ func _init_combat_state_machine():
 func _init_clash_state_machine():
 	clashed_state.initial_state=clash_start
 
-	clashed_state.add_transition(clash_start, clash_fail, &"clash_fail")
-	clashed_state.add_transition(clash_start, clash_counter, &"counter")
-	
+	#clashed_state.add_transition(clash_start, clash_fail, &"clash_fail")
+	#clashed_state.add_transition(clash_start, clash_counter, &"counter")
+	#
 	
 	
 #Navigation

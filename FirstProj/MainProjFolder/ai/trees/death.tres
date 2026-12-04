@@ -23,12 +23,19 @@ resource_name = "AnimationPlayer"
 animation_player = SubResource("BBNode_jeokm")
 animation_name = &"death"
 max_time = 3.0
+_enabled = false
 
-[sub_resource type="BTCheckTrigger" id="BTCheckTrigger_jeokm"]
+[sub_resource type="BBVariant" id="BBVariant_jeokm"]
+type = 1
+saved_value = true
+resource_name = "true"
+
+[sub_resource type="BTCheckVar" id="BTCheckVar_2nf5j"]
 variable = &"hit_the_floor"
+value = SubResource("BBVariant_jeokm")
 
 [sub_resource type="BTRepeatUntilSuccess" id="BTRepeatUntilSuccess_2nf5j"]
-children = [SubResource("BTCheckTrigger_jeokm")]
+children = [SubResource("BTCheckVar_2nf5j")]
 
 [sub_resource type="BTSequence" id="BTSequence_2o85m"]
 children = [SubResource("BTPlayAnimation_cyi20"), SubResource("BTAwaitAnimation_2nf5j"), SubResource("BTRepeatUntilSuccess_2nf5j")]

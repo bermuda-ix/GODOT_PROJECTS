@@ -118,7 +118,7 @@ FLIP,THRUST, HIT, STAGGERED}
 @onready var attack_state_stack : Array[LimboState] = []
 @onready var light_attacks : Array[String] = ["Attack", "Attack_2", "Attack_3"]
 @onready var light_attack_index : int = clampi(0, 0 , 2) : set = set_light_attack_index
-@onready var heavy_attacks : Array[String] = ["Heavy_Combo_2", "Heavy_Combo_1", "shotgun_finish"]
+@onready var heavy_attacks : Array[String] = ["Heavy_Combo_2", "Heavy_Combo_1", "shotgun_finish", "Attack_Knockback"]
 
 @export var heavy_attacking : bool = false
 @onready var atk_1_resume : bool = false
@@ -1201,6 +1201,10 @@ func attack_handler():
 			attack_direction.BACK:
 				attack_start.attack_name=heavy_attacks[0]
 				attack_1.attack=heavy_attacks[0]
+			attack_direction.DOWN:
+				attack_start.attack_name=heavy_attacks[3]
+				attack_1.attack=heavy_attacks[3]
+				
 		if not reload_timer.is_stopped():
 			reload_timer.stop()
 			

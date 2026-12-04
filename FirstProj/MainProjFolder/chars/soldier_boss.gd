@@ -961,7 +961,7 @@ func _on_attack_timer_timeout() -> void:
 
 
 func _on_turret_shoot_bullet() -> void:
-	shoot_handler.shoot_bullet()
+	shoot_handler.shoot_bullet(turret.global_position)
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	if not player_found:

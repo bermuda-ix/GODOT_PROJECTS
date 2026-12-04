@@ -33,8 +33,8 @@ class_name ClashedState extends LimboHSM
 @onready var clash_start: LimboState = $ClashStart
 @onready var clash_counter: ClashCounter = $ClashCounter
 @onready var clash_fail: ClashFail = $ClashFail
-@onready var clash_heavy_counter: ClashHeavyCounterState = $ClashHeavyCounter
-@onready var clash_dodge: ClashDodge = $ClashDodge
+@export var clash_heavy_counter: ClashHeavyCounterState = null
+@export var clash_dodge: ClashDodge = null
 
 
 
@@ -201,5 +201,7 @@ func _init_clash_state_machine():
 
 	add_transition(clash_start, clash_fail, &"clash_fail")
 	add_transition(clash_start, clash_counter, &"counter")
-	add_transition(clash_start, clash_heavy_counter, &"clash_success")
-	add_transition(clash_start, clash_dodge, &"clash_dodge")
+	if clash_heavy_counter!=null:
+		add_transition(clash_start, clash_heavy_counter, &"clash_success")
+	if clash_dodge!=null:
+		add_transition(clash_start, clash_dodge, &"clash_dodge")

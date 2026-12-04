@@ -8,7 +8,7 @@ signal reload
 
 func set_ammo_pool(_value: int) -> void:
 	ammo_pool=_value
-	if ammo_pool==0:
+	if ammo_pool<=0:
 		out_of_ammo.emit()
 		
 func get_ammo_pool() -> int:

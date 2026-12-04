@@ -6,6 +6,8 @@ class_name DyingState extends BTState
 @export var death_launch := -25
 @export var drop_handler : DropHandler
 @export var hit_stop : HitStop
+@export var death_timer : Timer = null
+@export var animation_player : AnimationPlayer = null
 
 @onready var death_knockback_end : int = 0
 
@@ -34,6 +36,13 @@ func _enter() -> void:
 
 func _update(delta: float) -> void:
 	actor.velocity.x=lerpf(actor.velocity.x, death_knockback_end, 0.3)
-	actor.velocity.y=lerpf(actor.velocity.y, 0, 0.3)
-	if blackboard.get_var("hit_the_floor"):
-		dispatch(&"success")
+	actor.velocity.y=lerpf(actor.velocity.y, actor.gravity				, 0.1)
+	print_debug(actor.velocity.y)
+	if actor.is_on_floor():
+		if (animation_player.is_playing()):
+			pass
+		else:
+			blackboard.set_var("hit_the_floor", true)
+			assert(blackboard.get_var("hit_the_floor")==true)
+			print_debug(blackboard.get_var("hit_the_floor"))
+			dispatch(&"success")

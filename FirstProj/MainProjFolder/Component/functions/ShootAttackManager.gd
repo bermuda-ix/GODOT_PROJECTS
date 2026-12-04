@@ -26,6 +26,9 @@ signal finished_shooting
 @export var refactored_reloading : bool = false
 @export var reload_anim : StringName ="reload"
 
+func _ready() -> void:
+	if ammo_pool!=null:
+		ammo_pool.out_of_ammo.connect(reload)
 
 func shoot():
 	if turret.infinite_ammo:
@@ -63,35 +66,6 @@ func shoot():
 			else:
 				reload()
 
-#func shoot_multi(_turret := 0) -> void:
-	#if turrets_multi[_turret].infinite_ammo:
-		#turrets_multi[_turret].shoot()
-	#else:
-		#if turrets_multi[_turret].ammo_count>0:
-			#shooting=true
-			#turrets_multi[_turret].shoot()
-			#turrets_multi[_turret].ammo_count-=1
-			#
-		#else:
-			#if not refactored_reloading:
-				#shooting=false
-				#reloading.emit()
-				#
-				#if reload_timer>0:
-					#for i in reload_timer:
-						#animation_player.play("reload")
-						##print_debug(i)
-						#await animation_player.animation_finished
-						#
-						#
-				#else:
-					#animation_player.play("reload")
-					#await animation_player.animation_finished
-					#
-				#reloading_done.emit()
-				#turrets_multi[_turret].ammo_count=turret.max_ammo
-			#else:
-				#reload()
 
 func fire_missile():
 	pass
@@ -139,13 +113,20 @@ func reload():
 	if reload_fast:
 		animation_player.play(reload_anim)
 		await animation_player.animation_finished
+		
+		if ammo_pool!=null:
+			ammo_pool.ammo_pool=ammo_pool.max_ammo
+		else:
+			turret.ammo_count=turret.max_ammo
 		reloading_done.emit()
-		turret.ammo_count=turret.max_ammo
 	else:
 		while turret.ammo_count<turret.max_ammo:
 			animation_player.play(reload_anim)
 			await animation_player.animation_finished
-			turret.ammo_count+=1
+			if ammo_pool!=null:
+				ammo_pool.ammo_pool!=1
+			else:
+				turret.ammo_count+=1
 		reloading_done.emit()
 	
 	

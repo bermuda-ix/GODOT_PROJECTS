@@ -376,9 +376,10 @@ script = ExtResource("23_1egk7")
 actor = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
 
-[node name="Idle" type="LimboState" parent="LimboHSM" unique_id=777650225 node_paths=PackedStringArray("actor")]
+[node name="Idle" type="LimboState" parent="LimboHSM" unique_id=777650225 node_paths=PackedStringArray("actor", "animation_player")]
 script = ExtResource("22_aybfo")
 actor = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
 
 [node name="Dying" type="BTState" parent="LimboHSM" unique_id=455328614]
 behavior_tree = ExtResource("24_k5lyg")

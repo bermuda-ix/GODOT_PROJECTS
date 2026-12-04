@@ -789,9 +789,10 @@ blackboard_plan = SubResource("BlackboardPlan_c3g7k")
 
 [node name="LimboHSM" type="LimboHSM" parent="." unique_id=26172945]
 
-[node name="Idle" type="LimboState" parent="LimboHSM" unique_id=1567154273 node_paths=PackedStringArray("actor")]
+[node name="Idle" type="LimboState" parent="LimboHSM" unique_id=1567154273 node_paths=PackedStringArray("actor", "animation_player")]
 script = ExtResource("9_yufgb")
 actor = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
 
 [node name="Attack" type="LimboState" parent="LimboHSM" unique_id=1170613494 node_paths=PackedStringArray("actor", "bt_player", "hurt_box")]
 script = ExtResource("10_iw13s")

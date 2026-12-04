@@ -10,8 +10,6 @@ extends LimboHSM
 @export var vision_handler : VisionHandler
 @export var distance_based := true
 
-func _ready() -> void:
-	_init_combat_statemachine()
 
 func _physics_process(delta: float) -> void:
 	

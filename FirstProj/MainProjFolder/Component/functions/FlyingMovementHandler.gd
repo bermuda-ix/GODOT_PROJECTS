@@ -36,6 +36,12 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	face_player()
+	fly(delta)
+	
+
+func fly(delta : float) -> void:
+	if not active:
+		return
 	var dist_to_player=abs(actor.global_position-player.global_position)
 	
 	var actor_dis= actor.global_position.distance_to(player.global_position)
@@ -49,8 +55,6 @@ func _physics_process(delta: float) -> void:
 		dir = lerp(dir,actor.to_local(nav_agent.get_next_path_position()).normalized(), delta*agility)
 	if chasing_state!=null:
 		chasing_state.chase_speed=cur_speed
-
-
 
 func face_player() -> void:
 	if not active:

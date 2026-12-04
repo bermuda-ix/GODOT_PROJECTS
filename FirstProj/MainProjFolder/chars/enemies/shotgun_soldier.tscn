@@ -2707,10 +2707,11 @@ hitbox = NodePath("HitBox")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1067996596]
 navigation_layers = 2
 
-[node name="NavigationHandler" type="Node" parent="." unique_id=1818156593 node_paths=PackedStringArray("navigation_agent", "actor")]
+[node name="NavigationHandler" type="Node" parent="." unique_id=1818156593 node_paths=PackedStringArray("navigation_agent", "actor", "nav_timer")]
 script = ExtResource("2_mg0yh")
 navigation_agent = NodePath("../NavigationAgent2D")
 actor = NodePath("..")
+nav_timer = NodePath("../NavigationTimer")
 metadata/_custom_type_script = "uid://7qyekh3c2p7r"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1259014032]

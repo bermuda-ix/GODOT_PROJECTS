@@ -264,6 +264,7 @@
 [ext_resource type="BehaviorTree" uid="uid://bxakb1j8uax5m" path="res://ai/trees/shooting_bt_state.tres" id="234_1kvh4"]
 [ext_resource type="Script" uid="uid://dvi5i14hskbgo" path="res://chars/enemies/shooting_bt_state.gd" id="235_gau0j"]
 [ext_resource type="Script" uid="uid://bojl4mehnl87y" path="res://chars/enemies/preparing_counter.gd" id="260_go0he"]
+[ext_resource type="Script" uid="uid://7qyekh3c2p7r" path="res://Component/functions/Pathfinding/navigation_handler.gd" id="265_57edj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_76yi3"]
 shader = ExtResource("85_tr2pj")
@@ -9025,11 +9026,12 @@ nav_agent = NodePath("../NavigationAgent2D")
 turret = NodePath("../Turret")
 metadata/_custom_type_script = "uid://wkp4a7ybuj21"
 
-[node name="MovementHandler" type="Node" parent="." unique_id=45720431 node_paths=PackedStringArray("actor", "state_machine", "vision_handler", "bullet_detection")]
+[node name="MovementHandler" type="Node" parent="." unique_id=45720431 node_paths=PackedStringArray("actor", "state_machine", "vision_handler", "world_collider", "bullet_detection")]
 script = ExtResource("109_whmhs")
 actor = NodePath("..")
 state_machine = NodePath("../LimboHSM")
 vision_handler = NodePath("../VisionHandler")
+world_collider = NodePath("../PlayerTrackerPivot/WorldDetector")
 bullet_detection = NodePath("../BulletDetection")
 metadata/_custom_type_script = "uid://bsha0mnmfnjww"
 
@@ -9257,7 +9259,7 @@ animation_player = NodePath("../../AnimationPlayer")
 actor = NodePath("../..")
 metadata/_custom_type_script = "uid://bhr6e5hybripf"
 
-[node name="ClashedState" type="LimboHSM" parent="LimboHSM" unique_id=1976151934 node_paths=PackedStringArray("actor", "anim_player", "vfx_player", "vfx_sprite", "hit_fx_player", "atk_fx_secondary_player", "hurt_box", "hit_box", "melee_attack_helper", "hitbox_collision", "movement_handler", "health", "stagger", "hit_stop", "state_machine", "clash_timer", "counter_attack_timer")]
+[node name="ClashedState" type="LimboHSM" parent="LimboHSM" unique_id=1976151934 node_paths=PackedStringArray("actor", "anim_player", "vfx_player", "vfx_sprite", "hit_fx_player", "atk_fx_secondary_player", "hurt_box", "hit_box", "melee_attack_helper", "hitbox_collision", "movement_handler", "health", "stagger", "hit_stop", "state_machine", "clash_timer", "counter_attack_timer", "clash_heavy_counter", "clash_dodge")]
 script = ExtResource("141_puov2")
 actor = NodePath("../..")
 anim_player = NodePath("../../AnimationPlayer")
@@ -9278,6 +9280,8 @@ clash_timer = NodePath("../../ClashTimer")
 counter_attack_timer = NodePath("../../CounterAttackTimer")
 counter_threshold = 1
 counter_prepared = true
+clash_heavy_counter = NodePath("ClashHeavyCounter")
+clash_dodge = NodePath("ClashDodge")
 metadata/_custom_type_script = "uid://bu2m8cwle1k11"
 
 [node name="ClashStart" type="LimboState" parent="LimboHSM/ClashedState" unique_id=1764797405]
@@ -9345,6 +9349,13 @@ offset_right = 19.0
 offset_bottom = -27.0
 theme_override_font_sizes/font_size = 12
 text = "DEBUG"
+
+[node name="NavigationHandler" type="Node" parent="." unique_id=1422108132 node_paths=PackedStringArray("navigation_agent", "actor", "nav_timer")]
+script = ExtResource("265_57edj")
+navigation_agent = NodePath("../NavigationAgent2D")
+actor = NodePath("..")
+nav_timer = NodePath("../NavigationTimer")
+metadata/_custom_type_script = "uid://7qyekh3c2p7r"
 
 [connection signal="body_entered" from="AnimatedSprite2D/knockback_area" to="." method="_on_knockback_area_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

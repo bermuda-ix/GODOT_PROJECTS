@@ -4041,10 +4041,11 @@ shape = SubResource("RectangleShape2D_cv57o")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=50796865]
 navigation_layers = 2
 
-[node name="NavigationHandler" type="Node" parent="." unique_id=1988248700 node_paths=PackedStringArray("navigation_agent", "actor")]
+[node name="NavigationHandler" type="Node" parent="." unique_id=1988248700 node_paths=PackedStringArray("navigation_agent", "actor", "nav_timer")]
 script = ExtResource("3_g8y6e")
 navigation_agent = NodePath("../NavigationAgent2D")
 actor = NodePath("..")
+nav_timer = NodePath("../NavigationTimer")
 metadata/_custom_type_script = "uid://7qyekh3c2p7r"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=902741220]

@@ -89,12 +89,10 @@ func shoot_bullet_refactor(turret : int = 0) -> void:
 		if turrets_multi[turret].slow_track:
 			_bullet.dir=turrets_multi[turret].direction_to_player
 		else:
-			
 			if spread_shoot:
 				_bullet.dir=bullet_dir
 			else:
 				_bullet.dir = (turrets_multi[turret].player_tracker.target_position).normalized()
-				
 	else:
 		_bullet.dir = actor.bullet_dir
 	_bullet.spawnPos = Vector2(turrets_multi[turret].global_position.x,turrets_multi[turret].global_position.y)
@@ -104,15 +102,10 @@ func shoot_bullet_refactor(turret : int = 0) -> void:
 		if _bullet.is_in_group("missile"):
 			_bullet.spawnRot = wrapf(actor.global_rotation_degrees, 0, 360)
 		elif manual_rotation:
-			#print_debug(bullet_rotation)
 			_bullet.spawnRot=bullet_rotation
-			#print_debug(bullet_inst.spawnRot)
 			assert(_bullet.spawnRot==bullet_rotation)
-			#bullet_inst.global_rotation=bullet_rotation
 		else:
-			#print_debug(turret.global_rotation_degrees)
 			_bullet.spawnRot = wrapf(turrets_multi[turret].global_rotation_degrees, 0, 360)
-		#print_debug(bullet_inst.dir)
 		
 	actor.get_tree().current_scene.add_child(_bullet)
 	tracker_round=false
