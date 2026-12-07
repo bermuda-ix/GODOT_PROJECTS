@@ -7310,15 +7310,15 @@ tracks/2/keys = {
 }
 tracks/3/type = "value"
 tracks/3/imported = false
-tracks/3/enabled = false
+tracks/3/enabled = true
 tracks/3/path = NodePath("AnimatedSprite2D/HitBox/HBCollision:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.13333334),
-"transitions": PackedFloat32Array(0.18301095, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.18301095),
 "update": 0,
-"values": [Vector2(-2, -1.689301), Vector2(10, -2.039)]
+"values": [Vector2(-2, -1.689301)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -7431,10 +7431,10 @@ tracks/12/path = NodePath("AnimatedSprite2D/attack_fx:scale")
 tracks/12/interp = 1
 tracks/12/loop_wrap = true
 tracks/12/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0.15, 0.15)]
+"values": [Vector2(0.15, 0.15), Vector2(0.2, 0.15)]
 }
 tracks/13/type = "value"
 tracks/13/imported = false
@@ -15014,7 +15014,7 @@ resource_name = "Attack_knockback"
 length = 0.36666667
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("../AnimatedSprite2D/attack_fx:scale")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -15083,6 +15083,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../AnimatedSprite2D/attack_fx:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.19999999),
+"transitions": PackedFloat32Array(1, 3, 1),
+"update": 0,
+"values": [Vector2(0.15, 0.15), Vector2(0.15, 0.15), Vector2(0.2, 0.15)]
 }
 
 [sub_resource type="Animation" id="Animation_2yiqc"]

@@ -101,13 +101,15 @@ func _on_area_entered(hitbox: Area2D) -> void:
 			elif hitbox.is_in_group("hitbox") or hitbox.is_in_group("player_hitbox"):
 				if shielded:
 					return
+				if health.immortality==true:
+					return
 				assert(hitbox.active==true)
 				assert(hitbox.attack_clashed!=true)
 				#assert(hitbox.hitbox_hit==true)
-				hitbox.active=false
+				#hitbox.active=false
 				Events.hit_stop.emit(0.01,0.01)
 				if not staggered:
-					health.set_temporary_immortality(0.05)
+					health.set_temporary_immortality(0.2)
 				var total_damage : int
 				if not staggered:
 					total_damage=1
