@@ -4393,6 +4393,9 @@ metadata/_custom_type_script = "uid://5h8g0n4mebtm"
 [node name="MeleeAttackManager" type="Node" parent="." unique_id=946394497 node_paths=PackedStringArray("actor")]
 script = ExtResource("22_rumpe")
 actor = NodePath("..")
+combo_max = 1
+atk_type = "melee_attack"
+light_attacks = Array[String](["melee_attack"])
 metadata/_custom_type_script = "uid://ddhk64y60klpg"
 
 [node name="GroupEnemyManager" type="Node" parent="." unique_id=81365477 node_paths=PackedStringArray("actor")]

@@ -20,7 +20,7 @@ func path_valid() -> bool:
 
 func makepath() -> void:
 	navigation_agent.target_position = player.global_position
-	print_debug(actor.global_position," ",navigation_agent.target_position," ",player.global_position)
+	#print_debug(actor.global_position," ",navigation_agent.target_position," ",player.global_position)
 	
 	
 func _on_nav_timer_timeout() -> void:

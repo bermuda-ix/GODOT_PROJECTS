@@ -2911,6 +2911,9 @@ metadata/_custom_type_script = "uid://cx8bi64kwoulc"
 [node name="MeleeAttackManager" type="Node" parent="." unique_id=560281067 node_paths=PackedStringArray("actor")]
 script = ExtResource("55_v8g71")
 actor = NodePath("..")
+combo_max = 1
+atk_type = "melee_attack"
+light_attacks = Array[String](["melee_attack"])
 metadata/_custom_type_script = "uid://ddhk64y60klpg"
 
 [node name="ShootHandler" type="Node" parent="." unique_id=216352673 node_paths=PackedStringArray("actor", "turret")]

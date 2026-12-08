@@ -78,6 +78,7 @@ func _enter() -> void:
 	vfx_player.speed_scale=1/Engine.time_scale
 	#clash_timer.stop()
 	if melee_attack_helper!= null and atk_fx_secondary_player!=null:
+		assert(atk_fx_secondary_player.has_animation(melee_attack_helper.atk_type))
 		atk_fx_secondary_player.play(melee_attack_helper.atk_type)
 	if (clashes_made<counter_threshold and stagger.stagger>1) and counter_enabled:
 		clash_timer.stop()

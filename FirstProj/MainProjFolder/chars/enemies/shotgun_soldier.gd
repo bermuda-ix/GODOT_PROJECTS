@@ -363,7 +363,7 @@ func flip_ally_vision():
 
 
 func target_lock():
-	#Events.unlock_from.emit()
+	#Events.unlock_from.emit()v
 	target_lock_node.target_lock()
 	
 	

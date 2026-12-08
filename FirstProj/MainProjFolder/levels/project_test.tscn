@@ -461,10 +461,10 @@ shape = SubResource("RectangleShape2D_01tlq")
 [node name="Enemies" type="Node" parent="." index="29" unique_id=825398583]
 
 [node name="TestDummyV2" parent="Enemies" index="0" unique_id=2043234278 instance=ExtResource("8_v15hm")]
-position = Vector2(920, 79)
+position = Vector2(844, 75)
 
-[node name="TestDummyV3" parent="Enemies" index="1" unique_id=1746617340 instance=ExtResource("8_v15hm")]
-position = Vector2(868, 79)
+[node name="TestDummyV3" parent="Enemies" index="1" unique_id=928182277 instance=ExtResource("8_v15hm")]
+position = Vector2(887, 75)
 
 [node name="Checkpoint" parent="." index="30" unique_id=517145652 instance=ExtResource("10_gem31")]
 position = Vector2(1260, 1)

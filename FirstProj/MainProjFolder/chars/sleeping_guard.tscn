@@ -356,13 +356,14 @@ metadata/_custom_type_script = "uid://ba6pwl0vfuyp"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=508044181]
 libraries/ = SubResource("AnimationLibrary_so0jv")
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=1631166743 node_paths=PackedStringArray("health", "stagger")]
+[node name="HurtBox" type="Area2D" parent="." unique_id=1631166743 node_paths=PackedStringArray("health", "stagger", "collision")]
 position = Vector2(0, -22)
 collision_layer = 16
 collision_mask = 8388672
 script = ExtResource("19_imgf7")
 health = NodePath("../Health")
 stagger = NodePath("../Stagger")
+collision = NodePath("hurt_box_collision")
 metadata/_custom_type_script = "uid://bet3nodk2voxv"
 
 [node name="hurt_box_collision" type="CollisionShape2D" parent="HurtBox" unique_id=1026505644]

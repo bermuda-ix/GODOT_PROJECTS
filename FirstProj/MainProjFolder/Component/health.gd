@@ -65,7 +65,6 @@ func set_temporary_immortality(time: float):
 
 
 func set_health(value: int):
-	
 	if immortality_debug:
 		return
 	if value < health and immortality:
@@ -84,7 +83,7 @@ func set_health(value: int):
 			Events.enemy_death.emit()
 			health_depleted.emit()
 			
-	
+		set_temporary_immortality(0.2)
 	else:
 		pass
 		#print_debug("No change in health")

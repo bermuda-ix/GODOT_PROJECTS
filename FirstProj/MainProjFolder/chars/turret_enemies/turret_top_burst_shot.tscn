@@ -800,18 +800,21 @@ actor = NodePath("../..")
 bt_player = NodePath("../../BTPlayer")
 hurt_box = NodePath("../../Sprite2D/turret_top/HurtBox")
 
-[node name="Death" type="LimboState" parent="LimboHSM" unique_id=1311555457 node_paths=PackedStringArray("actor")]
+[node name="Death" type="LimboState" parent="LimboHSM" unique_id=1311555457 node_paths=PackedStringArray("actor", "animation_player")]
 script = ExtResource("11_f76hd")
 actor = NodePath("../..")
+animation_player = NodePath("../../AnimationPlayer")
 
-[node name="Stagger" type="LimboState" parent="LimboHSM" unique_id=115530456 node_paths=PackedStringArray("actor", "stagger", "bt_player", "hurt_box", "stagger_timer")]
+[node name="Stagger" type="LimboState" parent="LimboHSM" unique_id=115530456 node_paths=PackedStringArray("actor", "stagger", "health", "bt_player", "hurt_box", "stagger_timer", "hurt_box_collision")]
 script = ExtResource("12_v38so")
 actor = NodePath("../..")
 stagger = NodePath("../../Stagger")
+health = NodePath("../../Health")
 bt_player = NodePath("../../BTPlayer")
 movement_able = false
 hurt_box = NodePath("../../Sprite2D/turret_top/HurtBox")
 stagger_timer = NodePath("../../ParryTimer")
+hurt_box_collision = NodePath("../../Sprite2D/turret_top/HurtBox/turret_top_collision")
 
 [node name="Shooting" type="LimboState" parent="LimboHSM" unique_id=336761776 node_paths=PackedStringArray("actor", "animation_player")]
 script = ExtResource("13_l3nx2")
