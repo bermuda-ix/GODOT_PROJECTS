@@ -23,6 +23,7 @@ const ELITE_ENEMIES := {
 const BOSSES := {
 	SHIELD_BOSS = preload("uid://c8aamv61i62mb")
 }
+
 #Nonloaded
 const BOSS_REF := {
 	"SOLDIER_BOSS" = "uid://cu7yn55uf2fn8",

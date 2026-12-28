@@ -1737,7 +1737,7 @@ metadata/_custom_type_script = "uid://4wnsld0u1lhl"
 [node name="Entries" type="Node" parent="." index="27" unique_id=1488504670]
 
 [node name="StartingPos" type="Node2D" parent="Entries" index="0" unique_id=1357582905]
-position = Vector2(2199, 244)
+position = Vector2(4035, 861)
 
 [node name="Entry" parent="Entries" index="1" unique_id=120719105 instance=ExtResource("22_5m18i")]
 position = Vector2(2199, 273)
@@ -2274,7 +2274,7 @@ update_scale = false
 [node name="StartingPos" type="Node" parent="." index="36" unique_id=275376811]
 
 [node name="Default" type="Node2D" parent="StartingPos" index="0" unique_id=794793489 groups=["start_pos"]]
-position = Vector2(190, 425)
+position = Vector2(388, 421)
 
 [node name="PersistentDataHandler" type="Node" parent="." index="37" unique_id=86022096]
 script = ExtResource("24_w82j5")

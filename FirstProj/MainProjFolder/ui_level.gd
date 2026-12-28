@@ -37,7 +37,8 @@ func _process(delta):
 	
 	#set_health_smooth(health)
 	#set_stagger_smooth(stagger)
-
+#func _physics_process(delta: float) -> void:
+#	set_stagger(stagger)
 
 #func set_health(value: int) -> void:
 	#health = value
@@ -59,7 +60,7 @@ func set_max_health(value: int) -> void:
 
 func set_stagger(value: int) -> void:
 	tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_EXPO)
-	tween.tween_property(health_bar_ui, "value", value, 0.8)
+	tween.tween_property(stagger_bar, "value", value, 0.8)
 	tween.connect("finished", tween_done)
 
 func set_max_stagger(value : int) -> void:

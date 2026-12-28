@@ -3078,7 +3078,7 @@ animation_player = NodePath("../../AnimationPlayer")
 tree_active = false
 metadata/_custom_type_script = "uid://c4yno8xy5erif"
 
-[node name="Dying" type="BTState" parent="StateMachine" unique_id=84496785 node_paths=PackedStringArray("actor", "drop_handler", "hit_stop")]
+[node name="Dying" type="BTState" parent="StateMachine" unique_id=84496785 node_paths=PackedStringArray("actor", "drop_handler", "hit_stop", "animation_player")]
 behavior_tree = ExtResource("81_4s0gs")
 blackboard_plan = SubResource("BlackboardPlan_nyk46")
 script = ExtResource("82_hiojm")
@@ -3086,6 +3086,7 @@ actor = NodePath("../..")
 death_knockback = 400
 drop_handler = NodePath("../../DropHandler")
 hit_stop = NodePath("../../HitStop")
+animation_player = NodePath("../../AnimationPlayer")
 
 [node name="Launch" type="LimboState" parent="StateMachine" unique_id=1855801004 node_paths=PackedStringArray("actor", "launch_timer", "animation_player", "hit_box", "hurt_box")]
 script = ExtResource("83_kgui0")

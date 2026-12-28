@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b3e7r8nfekoni" path="res://chars/turret_enemies/turret_top.gd" id="1_d30di"]
 [ext_resource type="Texture2D" uid="uid://du2h7k6fl2qse" path="res://Art_Components/2D Sci-Fi Turret Pack/2D Sci-Fi Turret Pack/3-Turrets/Turret3Top.png" id="2_pxudj"]
-[ext_resource type="Script" uid="uid://bet3nodk2voxv" path="res://Component/hurtbox_template.gd" id="3_mn1co"]
 [ext_resource type="Texture2D" uid="uid://bst6myqt70bil" path="res://Art_Components/Turret_Art_Components/TopParts/comps (106).png" id="3_pxudj"]
 [ext_resource type="Texture2D" uid="uid://dwn7kqq48nesq" path="res://Art_Components/Effects/Effect and FX Pixel All Free/Free/Part 11/518.png" id="4_qf1sq"]
 [ext_resource type="PackedScene" uid="uid://0ug6bp2pmux4" path="res://chars/turret.tscn" id="5_asps5"]
@@ -58,9 +57,6 @@ use_hdr = true
 fill = 3
 fill_from = Vector2(0, 0.51282054)
 fill_to = Vector2(1, 0.517094)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fxdsi"]
-size = Vector2(478, 190)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nh2x7"]
 particles_animation = true
@@ -701,7 +697,7 @@ offset = Vector2(214.86206, -1.1557312)
 
 [node name="turret_top" type="AnimatableBody2D" parent="Sprite2D" unique_id=319351455]
 collision_layer = 16388
-collision_mask = 66
+collision_mask = 2
 
 [node name="turret_top_collision" type="CollisionShape2D" parent="Sprite2D/turret_top" unique_id=455740457]
 position = Vector2(4.5, 3)
@@ -713,18 +709,6 @@ position = Vector2(1047.9962, 0.33663368)
 rotation = 0.002832322
 scale = Vector2(16.890625, 1.9144104)
 texture = SubResource("GradientTexture2D_qf1sq")
-
-[node name="HurtBox" type="Area2D" parent="Sprite2D/turret_top" unique_id=1995514463 node_paths=PackedStringArray("health", "stagger")]
-collision_layer = 16
-collision_mask = 8256
-script = ExtResource("3_mn1co")
-health = NodePath("../../../Health")
-stagger = NodePath("../../../Stagger")
-metadata/_custom_type_script = "uid://bet3nodk2voxv"
-
-[node name="turret_top_collision" type="CollisionShape2D" parent="Sprite2D/turret_top/HurtBox" unique_id=1299322876]
-shape = SubResource("RectangleShape2D_fxdsi")
-disabled = true
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="Sprite2D" unique_id=1973743075]
 self_modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
@@ -770,6 +754,7 @@ libraries/ = SubResource("AnimationLibrary_ik7so")
 [node name="DeathTimer" type="Timer" parent="." unique_id=1237348207]
 
 [node name="PlayerTrackerPivot" type="Node2D" parent="." unique_id=2113618543]
+visible = false
 position = Vector2(0, -32)
 
 [node name="WorldTracker" type="RayCast2D" parent="PlayerTrackerPivot" unique_id=754865379]
@@ -798,7 +783,7 @@ animation_player = NodePath("../../AnimationPlayer")
 script = ExtResource("10_iw13s")
 actor = NodePath("../..")
 bt_player = NodePath("../../BTPlayer")
-hurt_box = NodePath("../../Sprite2D/turret_top/HurtBox")
+hurt_box = NodePath("")
 
 [node name="Death" type="LimboState" parent="LimboHSM" unique_id=1311555457 node_paths=PackedStringArray("actor", "animation_player")]
 script = ExtResource("11_f76hd")
@@ -812,9 +797,9 @@ stagger = NodePath("../../Stagger")
 health = NodePath("../../Health")
 bt_player = NodePath("../../BTPlayer")
 movement_able = false
-hurt_box = NodePath("../../Sprite2D/turret_top/HurtBox")
+hurt_box = NodePath("")
 stagger_timer = NodePath("../../ParryTimer")
-hurt_box_collision = NodePath("../../Sprite2D/turret_top/HurtBox/turret_top_collision")
+hurt_box_collision = NodePath("")
 
 [node name="Shooting" type="LimboState" parent="LimboHSM" unique_id=336761776 node_paths=PackedStringArray("actor", "animation_player")]
 script = ExtResource("13_l3nx2")

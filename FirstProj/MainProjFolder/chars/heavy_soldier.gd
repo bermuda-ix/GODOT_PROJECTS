@@ -933,6 +933,8 @@ func _on_hurt_box_knockback(_launch_strength: float, _knock_back_strength: float
 		launch.launch_strength=_launch_strength
 		launch.air_time=1.0
 		state_machine.change_active_state(launch)
+	elif state_machine.get_active_state()==dying:
+		knockback=Vector2(_knock_back_strength, _launch_strength/2)
 	else:
 		parry_timer.wait_time=2
 		state_machine.dispatch(&"hit")

@@ -1,7 +1,7 @@
 class_name MovementHandler
 extends Node
 
-@export var actor : Node2D
+@export var actor : Node2D = self.get_parent()
 @export var active : bool = true : set = set_active
 @export var state_machine : LimboHSM
 @export var vision_handler : VisionHandler

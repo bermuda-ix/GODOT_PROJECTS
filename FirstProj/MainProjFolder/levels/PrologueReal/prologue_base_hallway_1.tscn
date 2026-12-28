@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" uid="uid://d3ogb8uexylqk" path="res://Art_Components/tile_maps/tile_layers/lab_props.tres" id="3_tt3dx"]
 [ext_resource type="PackedScene" uid="uid://2hkcn34ijmdq" path="res://chars/turret_enemies/turret_base_burst_shot.tscn" id="5_tt3dx"]
 [ext_resource type="PackedScene" uid="uid://btm28rexcpdwq" path="res://Art_Components/LevelProps/door_sprite_base.tscn" id="6_1j2u4"]
+[ext_resource type="Script" uid="uid://2hjmonf4ss5y" path="res://Component/functions/HeatHandler.gd" id="8_bhwsi"]
 
 [node name="Prologue_Base_hallway_1" type="Node2D" unique_id=248247626]
 
@@ -61,3 +62,31 @@ z_index = -1
 position = Vector2(367, 115)
 rotation = 3.1415927
 scale = Vector2(0.1, 0.1)
+
+[node name="turret_base_burst_fire3" parent="Turrets" unique_id=159519654 instance=ExtResource("5_tt3dx")]
+z_index = -1
+position = Vector2(1279, 113)
+rotation = 3.1415927
+scale = Vector2(0.1, 0.1)
+
+[node name="turret_base_burst_fire4" parent="Turrets" unique_id=316198174 instance=ExtResource("5_tt3dx")]
+z_index = -1
+position = Vector2(1585.9999, 113)
+rotation = 3.1415927
+scale = Vector2(0.1, 0.1)
+
+[node name="turret_base_burst_fire5" parent="Turrets" unique_id=743529708 instance=ExtResource("5_tt3dx")]
+z_index = -1
+position = Vector2(2485, 115)
+rotation = 3.1415927
+scale = Vector2(0.1, 0.1)
+
+[node name="turret_base_burst_fire6" parent="Turrets" unique_id=1125568352 instance=ExtResource("5_tt3dx")]
+z_index = -1
+position = Vector2(2737, 114.99999)
+rotation = 3.1415927
+scale = Vector2(0.1, 0.1)
+
+[node name="HeatHandler" type="Node" parent="." unique_id=695984931]
+script = ExtResource("8_bhwsi")
+metadata/_custom_type_script = "uid://2hjmonf4ss5y"

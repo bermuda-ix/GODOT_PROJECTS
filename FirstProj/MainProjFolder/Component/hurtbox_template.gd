@@ -4,6 +4,7 @@ extends Area2D
 
 signal received_damage(damage: int)
 signal received_stagger_damage(damage: int)
+signal attack_deflected
 signal got_hit(hitbox: HitBox)
 signal bullet_hit(_damage: int)
 
@@ -64,15 +65,23 @@ func _ready():
 
 func _on_area_entered(hitbox: Area2D) -> void:
 	mutex.lock()
-	#print_debug("area=", hitbox)
+	print_debug("parent=", self.get_parent())
+	print_debug("hitbox parent=", hitbox.get_parent())
 	if not hitbox.active:
 		return
 	elif not active:
 		return
 	elif hitbox.attack_clashed:
 		return
-	elif shielded and not back_attack_flag.is_colliding():
-		return
+	elif shielded:
+		if back_attack_flag!=null:
+			if not back_attack_flag.is_colliding():
+				return
+			else:
+				pass
+		else:
+			attack_deflected.emit()
+			return
 	
 	elif health.health<=0:
 		return
@@ -100,6 +109,7 @@ func _on_area_entered(hitbox: Area2D) -> void:
 			
 			elif hitbox.is_in_group("hitbox") or hitbox.is_in_group("player_hitbox"):
 				if shielded:
+					attack_deflected.emit()
 					return
 				if health.immortality==true:
 					return

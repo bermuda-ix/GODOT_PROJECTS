@@ -35,6 +35,7 @@ extends CharacterBody2D
 
 @onready var is_on_screen : bool =false
 @onready var on_screen: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
+@onready var audio_stream_player_2d: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 
 
@@ -103,6 +104,7 @@ func _on_hurt_box_received_damage(damage: int) -> void:
 	teleport_timer.start()
 
 
+
 func _on_teleport_timer_timeout() -> void:
 	label.visible=false
 
@@ -112,3 +114,7 @@ func _on_hurt_box_knockback(launch_strength: float, knock_back_strength: float, 
 	launch_timer.start(1)
 	state_machine.change_active_state(launched)
 	launch_height=global_position.y-launch_strength
+
+
+func _on_hurt_box_attack_deflected() -> void:
+	audio_stream_player_2d.play()

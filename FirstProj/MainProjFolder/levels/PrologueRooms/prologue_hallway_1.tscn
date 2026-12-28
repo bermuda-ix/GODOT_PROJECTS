@@ -21,9 +21,9 @@
 [ext_resource type="PackedScene" uid="uid://cnohm1wttm6jd" path="res://Component/functions/cutscene_flag.tscn" id="18_g5ibn"]
 [ext_resource type="PackedScene" uid="uid://bu15hg23253kf" path="res://levels/level_components/named_boss_spawn.tscn" id="18_isdh8"]
 [ext_resource type="PackedScene" uid="uid://vxei7p72t0rb" path="res://Component/functions/camera_comps/camera_pos.tscn" id="19_tshqc"]
-[ext_resource type="PackedScene" uid="uid://cu7yn55uf2fn8" path="res://chars/soldier_enemy_boss.tscn" id="21_k5twc"]
 [ext_resource type="PackedScene" uid="uid://2qlf7u6fvrm" path="res://chars/enemies/npc_cutscene.tscn" id="21_n0r6o"]
 [ext_resource type="Shader" uid="uid://d1ksiplmprxb6" path="res://chars/outline_static_v2.gdshader" id="22_ggnol"]
+[ext_resource type="PackedScene" uid="uid://c8aamv61i62mb" path="res://chars/enemies/soldier_shield_boss.tscn" id="23_4jxj7"]
 [ext_resource type="PackedScene" uid="uid://hg63g0t3rx0q" path="res://Component/UI_Rec/Char_Dialogue/dialogue_box.tscn" id="24_k5twc"]
 [ext_resource type="Texture2D" uid="uid://cfqevgd8avemg" path="res://Art_Components/PixelPrototypePlayer/Pixel Prototype Player/Sprites/Combat/Punch01/Punch0101.png" id="25_ryp63"]
 [ext_resource type="Texture2D" uid="uid://rsn1f847nrxi" path="res://Art_Components/PixelPrototypePlayer/Pixel Prototype Player/Sprites/Combat/GroundSlam/GroundSlam01.png" id="25_yqoxh"]
@@ -5239,7 +5239,7 @@ global_flag_name = "ShutOff"
 
 [node name="NamedBossSpawn" parent="BossArena" unique_id=1896744289 instance=ExtResource("18_isdh8")]
 position = Vector2(-1533, 260)
-boss = ExtResource("21_k5twc")
+boss = ExtResource("23_4jxj7")
 active = false
 
 [node name="CameraAnchor" type="Node2D" parent="BossArena" unique_id=309757154]

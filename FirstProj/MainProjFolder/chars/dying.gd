@@ -8,6 +8,8 @@ class_name DyingState extends BTState
 @export var hit_stop : HitStop
 @export var death_timer : Timer = null
 @export var animation_player : AnimationPlayer = null
+@export var hurt_box_collision : CollisionObject2D = null
+@export var actor_collision : CollisionObject2D = null
 
 @onready var death_knockback_end : int = 0
 
@@ -25,9 +27,8 @@ func _enter() -> void:
 		actor.knockback.y=death_launch
 	if "hb_collision" in actor:
 		actor.hb_collision.set_deferred("disabled", true)
-	if "hurt_box_collision" in actor:
-		actor.hurt_box_collision.set_deferred("disabled", true)
-	#Events.enemy_death.emit()
+	#if "knocked_back" in actor:
+	#	actor.knocked_back=true
 	drop_handler.spawn_drop()
 	hit_stop.hit_stop(0.1, 0.3)
 	actor.knockback.y=death_launch

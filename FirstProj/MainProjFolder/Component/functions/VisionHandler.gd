@@ -74,45 +74,46 @@ func handle_vision():
 		sm.dispatch(&"return_to_idle")
 		
 		return
-	if world_detector.is_colliding():
-		sm.dispatch(&"return_to_idle")
-		return
-	else:
-		#actor.player_colliding=player_tracking.is_colliding()
-		if player_tracking.is_colliding():
-			if nav_agent!= null:
-				assert(path_valid())
-			var collision_result = player_tracking.get_collider(0)
-			if collision_result != player and collision_result != player_detect:
-				print_debug(collision_result)
-				#set_state(current_state, States.GUARD)
-				sm.dispatch(&"return_to_idle")
-				return
-			else:
-				if sm.get_active_state()==actor.death:
+	if world_detector!=null:
+		if world_detector.is_colliding():
+			sm.dispatch(&"return_to_idle")
+			return
+		else:
+			#actor.player_colliding=player_tracking.is_colliding()
+			if player_tracking.is_colliding():
+				if nav_agent!= null:
+					assert(path_valid())
+				var collision_result = player_tracking.get_collider(0)
+				if collision_result != player and collision_result != player_detect:
+					print_debug(collision_result)
+					#set_state(current_state, States.GUARD)
+					sm.dispatch(&"return_to_idle")
 					return
 				else:
-					#actor.set_state(actor.current_state, actor.States.ATTACK)
-					if delayed_attack:
-						pass
+					if sm.get_active_state()==actor.death:
+						return
 					else:
-						sm.dispatch(&"attack_mode")
+						#actor.set_state(actor.current_state, actor.States.ATTACK)
+						if delayed_attack:
+							pass
+						else:
+							sm.dispatch(&"attack_mode")
+						
+						#chase_timer.start(1)
+						if player_found==false:
+							player_sighted.emit()
+						player_found = true
 					
-					#chase_timer.start(1)
-					if player_found==false:
-						player_sighted.emit()
-					player_found = true
-				
 			
+	else:
+	
+		#actor.set_state(actor.current_state, actor.States.IDLE)
+		if (stay_on and (path_valid() or actor.is_in_group("turret_top")))\
+		 and sm.get_active_state()!= actor.attack:
+			sm.dispatch(&"start_chase")
 		else:
-		
-			#actor.set_state(actor.current_state, actor.States.IDLE)
-			if (stay_on and (path_valid() or actor.is_in_group("turret_top")))\
-			 and sm.get_active_state()!= actor.attack:
-				sm.dispatch(&"start_chase")
-			else:
-				sm.dispatch(&"return_to_idle")
-				player_found = false
+			sm.dispatch(&"return_to_idle")
+			player_found = false
 		
 
 		

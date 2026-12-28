@@ -9,6 +9,10 @@ extends StaticBody2D
 @onready var despawn_handler: DespawnHandler = $DespawnHandler
 @onready var hurt_box: HurtBox = $HurtBox
 @onready var hurt_box_collision: CollisionPolygon2D = $HurtBox/HurtBoxCollision
+@onready var hurt_box_top: HurtBox = $turret_top_burst_shot/HurtBoxTop
+@onready var hurt_box_collision_top: CollisionShape2D = $turret_top_burst_shot/HurtBoxTop/HurtBoxCollisionTop
+
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @onready var hit_stop: HitStop = $HitStop
@@ -63,6 +67,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	is_on_screen=turret_top.is_on_screen
 	ammo_count=turret_top.turret.ammo_count
+	health.health=turret_top.health.health
 	if turret_top.state_machine.get_active_state()==turret_top.idle:
 		npc_stats.visible=false
 	else:
@@ -70,6 +75,9 @@ func _process(delta: float) -> void:
 		
 	debug_angle.text=str(turret_top.rotation_degrees)
 	
+func _physics_process(delta: float) -> void:
+	hurt_box_top.rotation_degrees=turret_top.sprite_2d.rotation_degrees
+
 func _init_state_machine():
 	state_machine.initial_state=alive
 	state_machine.initialize(self)

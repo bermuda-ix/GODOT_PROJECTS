@@ -546,7 +546,10 @@ func _on_hurt_box_received_damage(damage: int) -> void:
 	###Play hit animation, depending on staggered or not###
 	#######################################################
 	
-	
+func _on_hurt_box_attack_deflected() -> void:
+	AudioStreamManager.play(SoundFx.SOCAPEX_SWORDSMALL)
+
+
 func _on_hurt_box_bullet_hit(_damage: int) -> void:
 	if state_machine.get_active_state()==staggered:
 		launch.launch_strength=80.0
@@ -596,15 +599,15 @@ func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 
 
 func _on_attack_entered() -> void:
-	if combat_state_machine.get_active_state()==melee_mode:
-		#animation_player.stop()
-		#print_debug(animation_player.current_animation_length)
-		animation_player.play(melee_attack_manager.atk_type)
-		hit_box_collision.set_deferred("disabled", false)
-		vision_handler.face_player=false
-		#print_debug(melee_attack_manager.atk_type)
-		#print_debug(animation_player.current_animation_length)
-		movement_handler.face_player_active=false
+	#if combat_state_machine.get_active_state()==melee_mode:
+		##animation_player.stop()
+		##print_debug(animation_player.current_animation_length)
+	animation_player.play(melee_attack_manager.atk_type)
+	hit_box_collision.set_deferred("disabled", false)
+	vision_handler.face_player=false
+	#print_debug(melee_attack_manager.atk_type)
+	#print_debug(animation_player.current_animation_length)
+	movement_handler.face_player_active=false
 	
 func _on_attack_exited() -> void:
 	hurt_box.active=true

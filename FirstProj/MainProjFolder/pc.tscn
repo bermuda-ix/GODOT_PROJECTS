@@ -302,6 +302,7 @@
 [ext_resource type="Script" uid="uid://dqska7qmsu8it" path="res://slam_start.gd" id="249_1o5op"]
 [ext_resource type="Script" uid="uid://cmimx185602oa" path="res://attack_start.gd" id="255_lof0h"]
 [ext_resource type="Script" uid="uid://ddysmm2s885h4" path="res://air_dash.gd" id="257_i0kkw"]
+[ext_resource type="Script" uid="uid://fvxniba4qgax" path="res://Component/functions/PlayerFunctions/InputBufferHandler.gd" id="259_np862"]
 [ext_resource type="Script" uid="uid://5nuxraficihm" path="res://heavy_counter.gd" id="267_gt6j3"]
 [ext_resource type="Script" uid="uid://db5e1jxyirqau" path="res://parry_failed.gd" id="269_g8gik"]
 
@@ -7736,6 +7737,30 @@ tracks/37/keys = {
 "update": 0,
 "values": [500.0]
 }
+tracks/38/type = "value"
+tracks/38/imported = false
+tracks/38/enabled = false
+tracks/38/path = NodePath("InputBufferHandler:buffer_ready")
+tracks/38/interp = 1
+tracks/38/loop_wrap = true
+tracks/38/keys = {
+"times": PackedFloat32Array(0, 0.2884525, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/39/type = "value"
+tracks/39/imported = false
+tracks/39/enabled = true
+tracks/39/path = NodePath("InputBufferHandler:special_attack_buffer_ready")
+tracks/39/interp = 1
+tracks/39/loop_wrap = true
+tracks/39/keys = {
+"times": PackedFloat32Array(0, 0.2884525, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
 
 [sub_resource type="Animation" id="Animation_wb1et"]
 resource_name = "Attack_Slam"
@@ -8683,6 +8708,30 @@ tracks/35/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/36/type = "value"
+tracks/36/imported = false
+tracks/36/enabled = false
+tracks/36/path = NodePath("InputBufferHandler:buffer_ready")
+tracks/36/interp = 1
+tracks/36/loop_wrap = true
+tracks/36/keys = {
+"times": PackedFloat32Array(0, 0.56666666, 0.57821417),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/37/type = "value"
+tracks/37/imported = false
+tracks/37/enabled = true
+tracks/37/path = NodePath("InputBufferHandler:special_attack_buffer_ready")
+tracks/37/interp = 1
+tracks/37/loop_wrap = true
+tracks/37/keys = {
+"times": PackedFloat32Array(0, 0.56666666, 0.57821417),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
 
 [sub_resource type="Animation" id="Animation_cdmbu"]
 resource_name = "Heavy_Combo_2"
@@ -9103,6 +9152,30 @@ tracks/32/keys = {
 "times": PackedFloat32Array(0.099999994, 0.23333333)
 }
 tracks/32/use_blend = true
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = false
+tracks/33/path = NodePath("InputBufferHandler:buffer_ready")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.7115475),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
+tracks/34/type = "value"
+tracks/34/imported = false
+tracks/34/enabled = true
+tracks/34/path = NodePath("InputBufferHandler:special_attack_buffer_ready")
+tracks/34/interp = 1
+tracks/34/loop_wrap = true
+tracks/34/keys = {
+"times": PackedFloat32Array(0, 0.7, 0.7115475),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, false, true]
+}
 
 [sub_resource type="Animation" id="Animation_83noc"]
 resource_name = "Heavy_Counter"
@@ -11378,6 +11451,30 @@ tracks/92/path = NodePath("AnimatedSprite2D:flip_h")
 tracks/92/interp = 1
 tracks/92/loop_wrap = true
 tracks/92/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/93/type = "value"
+tracks/93/imported = false
+tracks/93/enabled = true
+tracks/93/path = NodePath("InputBufferHandler:special_attack_buffer_ready")
+tracks/93/interp = 1
+tracks/93/loop_wrap = true
+tracks/93/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/94/type = "value"
+tracks/94/imported = false
+tracks/94/enabled = true
+tracks/94/path = NodePath("InputBufferHandler:buffer_ready")
+tracks/94/interp = 1
+tracks/94/loop_wrap = true
+tracks/94/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -18930,6 +19027,10 @@ position = Vector2(0, -17)
 energy = 0.5
 texture = SubResource("GradientTexture2D_c5jop")
 
+[node name="FloorDetector" type="RayCast2D" parent="AnimatedSprite2D" unique_id=399715838]
+position = Vector2(0, -8)
+target_position = Vector2(0, 31)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=771559977]
 position = Vector2(1.0000002, -7.9999995)
 scale = Vector2(1.06323, 0.994939)
@@ -18946,7 +19047,6 @@ shape = SubResource("CircleShape2D_incat")
 [node name="Health" type="Node" parent="." unique_id=994567121]
 script = ExtResource("4_q0gnn")
 max_health = 50
-immortality_debug = true
 
 [node name="ClashPower" type="Node" parent="." unique_id=2128103427 node_paths=PackedStringArray("health", "stagger", "hit_box")]
 script = ExtResource("82_h0fyw")
@@ -18962,11 +19062,11 @@ one_shot = true
 [node name="Stagger" type="Node" parent="." unique_id=1993234788]
 script = ExtResource("53_7ax8a")
 max_stagger = 5
-stagger_immortality = true
 metadata/_custom_type_script = "uid://ba6pwl0vfuyp"
 
 [node name="StaggerRecover" type="Timer" parent="." unique_id=45084604]
 wait_time = 0.5
+autostart = true
 
 [node name="CoyoteJumpTimer" type="Timer" parent="." unique_id=1298322844]
 wait_time = 0.1
@@ -19005,57 +19105,6 @@ debug_color = Color(0, 0.5950001, 0.7, 0)
 [node name="HitStop" type="Node" parent="." unique_id=1177760230]
 script = ExtResource("53_jef5t")
 metadata/_custom_type_script = "uid://4wnsld0u1lhl"
-
-[node name="AttackTimer" type="Timer" parent="." unique_id=1905929388]
-wait_time = 0.05
-one_shot = true
-
-[node name="ClashSuccessTimer" type="Timer" parent="." unique_id=2019316841]
-one_shot = true
-
-[node name="HeavyAttackBufferTimer" type="Timer" parent="." unique_id=859488619]
-wait_time = 0.5
-one_shot = true
-
-[node name="SpecialAttackBufferTimer" type="Timer" parent="." unique_id=1174428104]
-wait_time = 0.1
-one_shot = true
-
-[node name="DashAttackTimer" type="Timer" parent="." unique_id=1174791835]
-wait_time = 0.2
-one_shot = true
-
-[node name="ParryTimer" type="Timer" parent="." unique_id=543517584]
-one_shot = true
-
-[node name="DodgeTimer" type="Timer" parent="." unique_id=609511374]
-wait_time = 0.4
-one_shot = true
-
-[node name="CounterTimer" type="Timer" parent="." unique_id=1071679165]
-wait_time = 0.2
-one_shot = true
-ignore_time_scale = true
-
-[node name="FlipBuffer" type="Timer" parent="." unique_id=1056057937]
-wait_time = 0.1
-one_shot = true
-
-[node name="HitBuffer" type="Timer" parent="." unique_id=1946545058]
-one_shot = true
-
-[node name="ChargeTimer" type="Timer" parent="." unique_id=857939109]
-wait_time = 0.2
-one_shot = true
-ignore_time_scale = true
-
-[node name="FlipTimer" type="Timer" parent="." unique_id=2140912848]
-wait_time = 0.2
-one_shot = true
-
-[node name="KnockbackRecoveryTimer" type="Timer" parent="." unique_id=1738912883]
-wait_time = 0.5
-one_shot = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1853999065]
 libraries/ = SubResource("AnimationLibrary_qyq63")
@@ -19096,6 +19145,7 @@ one_shot = true
 ignore_time_scale = true
 
 [node name="STATE" type="Label" parent="." unique_id=1506403178]
+visible = false
 z_index = 10
 offset_left = -45.0
 offset_top = -56.0
@@ -19178,6 +19228,16 @@ shotty = NodePath("../AnimatedSprite2D/Shotty")
 look_with_gamepad = true
 metadata/_custom_type_script = "uid://drdulynh613wk"
 
+[node name="InputBufferHandler" type="Node" parent="." unique_id=1887390533 node_paths=PackedStringArray("floor_detector", "input_timer")]
+script = ExtResource("259_np862")
+floor_detector = NodePath("../AnimatedSprite2D/FloorDetector")
+input_timer = NodePath("InputTimer")
+metadata/_custom_type_script = "uid://fvxniba4qgax"
+
+[node name="InputTimer" type="Timer" parent="InputBufferHandler" unique_id=2048522016]
+one_shot = true
+ignore_time_scale = true
+
 [node name="CutsceneHandler" type="Node" parent="." unique_id=531181144 node_paths=PackedStringArray("actor", "anim_player", "speech")]
 script = ExtResource("67_67eo0")
 actor = NodePath("..")
@@ -19198,16 +19258,8 @@ script = ExtResource("230_pbr83")
 actor = NodePath("..")
 player_tracking_active = false
 turret = NodePath("../AnimatedSprite2D/Shotty/Turret")
-spread_shoot = null
-spread_amount = null
-spread_cone = null
 projectile = ExtResource("231_ymji2")
-bullet_scale = null
 bullet_speed = 800.0
-bullet_damage = null
-bullet_rotation = null
-rotation_speed = null
-bullet_tracking_time = null
 metadata/_custom_type_script = "uid://5gt6g8063rb4"
 
 [node name="ReloadTimer" type="Timer" parent="ShootHandler" unique_id=1890707630]
@@ -19299,6 +19351,11 @@ script = ExtResource("110_g1hon")
 anim_player = NodePath("../../../AnimationPlayer")
 pc = NodePath("../../..")
 
+[node name="HeavyDashAttack" type="LimboState" parent="StateMachine/AttackState" unique_id=1999095522 node_paths=PackedStringArray("anim_player", "pc")]
+script = ExtResource("243_4jq81")
+anim_player = NodePath("../../../AnimationPlayer")
+pc = NodePath("../../..")
+
 [node name="HeavyAttack2" type="LimboState" parent="StateMachine/AttackState" unique_id=714995202 node_paths=PackedStringArray("anim_player", "pc")]
 script = ExtResource("111_jfcm0")
 anim_player = NodePath("../../../AnimationPlayer")
@@ -19309,23 +19366,19 @@ script = ExtResource("244_m743w")
 anim_player = NodePath("../../../AnimationPlayer")
 pc = NodePath("../../..")
 
-[node name="HeavyDashAttack" type="LimboState" parent="StateMachine/AttackState" unique_id=1999095522 node_paths=PackedStringArray("anim_player", "pc")]
-script = ExtResource("243_4jq81")
-anim_player = NodePath("../../../AnimationPlayer")
-pc = NodePath("../../..")
-
 [node name="HeavyCounter" type="LimboState" parent="StateMachine/AttackState" unique_id=426332181 node_paths=PackedStringArray("pc", "animation_player", "state_machine")]
 script = ExtResource("267_gt6j3")
 pc = NodePath("../../..")
 animation_player = NodePath("../../../AnimationPlayer")
 state_machine = NodePath("../..")
 
-[node name="AttackCloser" type="LimboState" parent="StateMachine/AttackState" unique_id=1025760922 node_paths=PackedStringArray("actor", "anim_player", "attack_state")]
+[node name="AttackCloser" type="LimboState" parent="StateMachine/AttackState" unique_id=1025760922 node_paths=PackedStringArray("actor", "anim_player", "attack_state", "dash_timer")]
 script = ExtResource("232_wyrhc")
 actor = NodePath("../../..")
 anim_player = NodePath("../../../AnimationPlayer")
 attack_state = NodePath("..")
 speed = 200.0
+dash_timer = NodePath("../../../DashAttackTimer")
 
 [node name="ChargedAttack" type="LimboState" parent="StateMachine/AttackState" unique_id=1430483089 node_paths=PackedStringArray("hit_box", "pc", "clash_power", "attack_fx_sprite")]
 script = ExtResource("240_77ty3")
@@ -19423,12 +19476,13 @@ anim_player = NodePath("../../AnimationPlayer")
 knockback_recovery_timer = NodePath("../../KnockbackRecoveryTimer")
 recover_timer = 1.0
 
-[node name="DodgeState" type="LimboState" parent="StateMachine" unique_id=1001049042 node_paths=PackedStringArray("anim_player", "pc", "hurt_box", "stagger", "state_machine", "dodge_buffer")]
+[node name="DodgeState" type="LimboState" parent="StateMachine" unique_id=1001049042 node_paths=PackedStringArray("anim_player", "pc", "hurt_box", "stagger", "stagger_recover_timer", "state_machine", "dodge_buffer")]
 script = ExtResource("107_yif7d")
 anim_player = NodePath("../../AnimationPlayer")
 pc = NodePath("../..")
 hurt_box = NodePath("../../HurtBox")
 stagger = NodePath("../../Stagger")
+stagger_recover_timer = NodePath("../../StaggerRecover")
 state_machine = NodePath("..")
 dodge_buffer = NodePath("DodgeBuffer")
 dodge_velocity = Vector2(400, 0)
@@ -19494,6 +19548,57 @@ pc = NodePath("../..")
 script = ExtResource("109_mj1xc")
 pc = NodePath("../..")
 
+[node name="AttackTimer" type="Timer" parent="." unique_id=1905929388]
+wait_time = 0.05
+one_shot = true
+
+[node name="ClashSuccessTimer" type="Timer" parent="." unique_id=2019316841]
+one_shot = true
+
+[node name="HeavyAttackBufferTimer" type="Timer" parent="." unique_id=859488619]
+wait_time = 0.5
+one_shot = true
+
+[node name="SpecialAttackBufferTimer" type="Timer" parent="." unique_id=1174428104]
+wait_time = 0.1
+one_shot = true
+
+[node name="DashAttackTimer" type="Timer" parent="." unique_id=1174791835]
+wait_time = 0.2
+one_shot = true
+
+[node name="ParryTimer" type="Timer" parent="." unique_id=543517584]
+one_shot = true
+
+[node name="DodgeTimer" type="Timer" parent="." unique_id=609511374]
+wait_time = 0.4
+one_shot = true
+
+[node name="CounterTimer" type="Timer" parent="." unique_id=1071679165]
+wait_time = 0.2
+one_shot = true
+ignore_time_scale = true
+
+[node name="FlipBuffer" type="Timer" parent="." unique_id=1056057937]
+wait_time = 0.1
+one_shot = true
+
+[node name="HitBuffer" type="Timer" parent="." unique_id=1946545058]
+one_shot = true
+
+[node name="ChargeTimer" type="Timer" parent="." unique_id=857939109]
+wait_time = 0.2
+one_shot = true
+ignore_time_scale = true
+
+[node name="FlipTimer" type="Timer" parent="." unique_id=2140912848]
+wait_time = 0.2
+one_shot = true
+
+[node name="KnockbackRecoveryTimer" type="Timer" parent="." unique_id=1738912883]
+wait_time = 0.5
+one_shot = true
+
 [connection signal="animation_finished" from="AnimatedSprite2D/Shotty/ShottyAnimationPlayer" to="." method="_on_shotty_animation_player_animation_finished"]
 [connection signal="area_entered" from="AnimatedSprite2D/HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="area_entered" from="AnimatedSprite2D/HitBox" to="StateMachine/AttackState/AttackCloser" method="_on_hit_box_area_entered"]
@@ -19523,15 +19628,6 @@ pc = NodePath("../..")
 [connection signal="area_exited" from="InteractableDetector" to="." method="_on_interactable_detector_area_exited"]
 [connection signal="hit_stop_finished" from="HitStop" to="." method="_on_hit_stop_hit_stop_finished"]
 [connection signal="hit_stop_started" from="HitStop" to="." method="_on_hit_stop_hit_stop_started"]
-[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
-[connection signal="timeout" from="HeavyAttackBufferTimer" to="." method="_on_heavy_attack_buffer_timer_timeout"]
-[connection signal="timeout" from="SpecialAttackBufferTimer" to="." method="_on_special_attack_buffer_timer_timeout"]
-[connection signal="timeout" from="ParryTimer" to="." method="_on_parry_timer_timeout"]
-[connection signal="timeout" from="CounterTimer" to="." method="_on_counter_timer_timeout"]
-[connection signal="timeout" from="HitBuffer" to="." method="_on_hit_buffer_timeout"]
-[connection signal="timeout" from="ChargeTimer" to="." method="_on_charge_timer_timeout"]
-[connection signal="timeout" from="FlipTimer" to="." method="flip_end"]
-[connection signal="timeout" from="KnockbackRecoveryTimer" to="." method="_on_knockback_recovery_timer_timeout"]
 [connection signal="animation_changed" from="AnimationPlayer" to="." method="_on_animation_player_animation_changed"]
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/Landed" method="_on_animation_player_animation_finished"]
@@ -19563,6 +19659,7 @@ pc = NodePath("../..")
 [connection signal="body_entered" from="CounterBox" to="." method="_on_counter_box_body_entered"]
 [connection signal="area_entered" from="CollectibleBox" to="." method="_on_collectible_box_area_entered"]
 [connection signal="timeout" from="Speech/SpeechTimer" to="." method="_on_speech_timer_timeout"]
+[connection signal="timeout" from="InputBufferHandler/InputTimer" to="InputBufferHandler" method="_on_input_timer_timeout"]
 [connection signal="timeout" from="ShootHandler/ReloadTimer" to="." method="_on_reload_timer_timeout"]
 [connection signal="active_state_changed" from="StateMachine" to="." method="_on_state_machine_active_state_changed"]
 [connection signal="entered" from="StateMachine/Idle" to="." method="_on_idle_entered"]
@@ -19600,3 +19697,14 @@ pc = NodePath("../..")
 [connection signal="entered" from="StateMachine/Dead" to="." method="_on_dead_entered"]
 [connection signal="active_state_changed" from="CombatStates" to="." method="_on_combat_states_active_state_changed"]
 [connection signal="updated" from="CombatStates/Locked" to="." method="_on_locked_updated"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="HeavyAttackBufferTimer" to="." method="_on_heavy_attack_buffer_timer_timeout"]
+[connection signal="timeout" from="SpecialAttackBufferTimer" to="." method="_on_special_attack_buffer_timer_timeout"]
+[connection signal="timeout" from="DashAttackTimer" to="." method="_on_dash_attack_timer_timeout"]
+[connection signal="timeout" from="DashAttackTimer" to="StateMachine/AttackState/AttackCloser" method="_on_dash_attack_timer_timeout"]
+[connection signal="timeout" from="ParryTimer" to="." method="_on_parry_timer_timeout"]
+[connection signal="timeout" from="CounterTimer" to="." method="_on_counter_timer_timeout"]
+[connection signal="timeout" from="HitBuffer" to="." method="_on_hit_buffer_timeout"]
+[connection signal="timeout" from="ChargeTimer" to="." method="_on_charge_timer_timeout"]
+[connection signal="timeout" from="FlipTimer" to="." method="flip_end"]
+[connection signal="timeout" from="KnockbackRecoveryTimer" to="." method="_on_knockback_recovery_timer_timeout"]

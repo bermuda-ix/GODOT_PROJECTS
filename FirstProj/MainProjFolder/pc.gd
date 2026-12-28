@@ -46,6 +46,7 @@ signal clash_end
 @export var TARGET_LOCK = preload("res://Component/effects/target_lock.tscn")
 @onready var clash_power: ClashPower = $ClashPower
 @onready var clash_timer: Timer = $ClashPower/ClashTimer
+@onready var clashing_timer: Timer = $ClashingTimer
 @onready var charge_timer: Timer = $ChargeTimer
 @export var sprint_toggle := true
 
@@ -54,6 +55,7 @@ signal clash_end
 @onready var stairs_release : bool = true
 @onready var drop_down_platform_detected : bool = false
 @onready var controller_input_helper: ControllerInputHelper = $ControllerInputHelper
+@onready var input_buffer_handler: InputBufferHandler = $InputBufferHandler
 @onready var interact_prompt_sprite: AnimatedSprite2D = $InteractPromptSprite
 @onready var interact_prompt_sprite_gamepad: AnimatedSprite2D = $InteractPromptSpriteGamepad
 
@@ -282,6 +284,8 @@ signal no_input_qte
 @onready var hit_sound = hit1
 @onready var player_hit: GPUParticles2D = $AnimatedSprite2D/PlayerHit
 @onready var hit_stop: HitStop = $HitStop
+@onready var floor_detector: RayCast2D = $AnimatedSprite2D/FloorDetector
+
 
 #Moving rooms
 @onready var next_room_old : int = 0
@@ -542,6 +546,8 @@ func _init_state_machine():
 	state_machine.add_transition(aim, special_attack, &"shoot")
 	state_machine.add_transition(aim, dodge_state, &"start_dodge")
 	state_machine.add_transition(attack_state, special_attack, &"shoot_combo")
+	state_machine.add_transition(attack_state, dodge_state, &"dodge_cancel")
+	state_machine.add_transition(attack_state, dodge_state, &"air_dodge")
 	
 	state_machine.add_transition(special_attack, falling_state, &"return_from_special")
 	#state_machine.add_transition(idle, special_attack, &"special_attack")
@@ -628,6 +634,7 @@ func _init_attack_states():
 	#attack_state.add_transition(clashed, heavy_attack_1, &"heavy_riposte")
 
 	attack_state.add_transition(attack_start, dash_attack, &"dash_attack")
+	attack_state.add_transition(attack_closer, dash_attack, &"closer_end")
 	attack_state.add_transition(attack_start, heavy_dash_attack, &"heavy_dash_attack")
 	attack_state.add_transition(attack_start, heavy_counter, &"heavy_counter")
 	attack_state.add_transition(attack_start, attack_closer, &"attack_closer")
@@ -641,7 +648,7 @@ func _init_attack_states():
 	attack_state.add_transition(special_combo, special_combo, &"shotgun_combo_chain")
 	attack_state.add_transition(attack_1, special_combo_2, &"heavy_finisher")
 
-	#attack_state.add_transition(heavy_attack_2, special_combo_2, &"next_attack")
+	attack_state.add_transition(special_combo, attack_1, &"resume_attack")
 	
 	attack_state.add_transition(attack_1, charging_attack, &"charge_attack")
 	attack_state.add_transition(heavy_attack_1, charging_attack, &"charge_attack")
@@ -678,7 +685,7 @@ func _process(_delta):
 #
 	input_axis = Input.get_axis("walk_left", "walk_right")
 	
-	label.text=str(state_machine.get_active_state(),"\n",attack_state.get_active_state())
+	label.text=str(state_machine.get_active_state())
 	
 	get_target_info()
 	#previous_state()
@@ -708,7 +715,9 @@ func _process(_delta):
 	
 	if not interact_menu_open:
 		attack_handler()
-	
+	if state_machine.get_active_state()!= dodge_state and stagger_recover.paused==true:
+		pass
+		
 	lockon()
 	shotgun_unlock()
 	enter_door()
@@ -771,10 +780,16 @@ func _physics_process(delta):
 		move_and_slide()
 		apply_gravity(delta)
 		return
+	
+
 	else:
 		if combat_states.get_active_state()==locked:
 			locked_combat()	
-#
+		if state_machine.get_active_state()==falling_state:
+			if floor_detector.is_colliding():
+				input_buffer_handler.buffer_ready=true
+			else:
+				input_buffer_handler.buffer_ready=false
 		##if dodge_state == true:
 			##state = States.DODGE
 		
@@ -880,8 +895,14 @@ func jump(input_axis, delta):
 	
 	
 	if is_on_floor() or coyote_jump_timer.time_left>0.0:
-		if Input.is_action_just_pressed("jump"):
+		
+		if Input.is_action_just_pressed("jump") or input_buffer_handler.jump_buffered:
 			#state = States.JUMP
+			if (input_axis<0 and velocity.x>0) or (input_axis>0 and velocity.x<0):
+				velocity.x*=input_axis
+			elif input_axis==0:
+				velocity.x=0
+			input_buffer_handler.jump_buffered=false
 			if not reload_timer.is_stopped():
 				reload_timer.stop()
 			state_machine.dispatch(&"start_jumping")
@@ -896,6 +917,8 @@ func jump(input_axis, delta):
 			#state = States.JUMP
 			state_machine.dispatch(&"start_jumping")
 		if Input.is_action_just_pressed("jump") and double_jump_flag == true and just_wall_jump == false:
+			if input_buffer_handler.buffer_ready:
+				return
 			if not reload_timer.is_stopped():
 				reload_timer.stop()
 			velocity.x = move_toward(velocity.x, movement_data.speed * input_axis, movement_data.acceleration*10 * delta)
@@ -1588,6 +1611,8 @@ func aim_and_shoot():
 			state_machine.dispatch(&"shoot")
 			end_slow_down()
 		elif Input.is_action_just_pressed("Dodge"):
+			if stagger.stagger<=1:
+				return
 			dodge_anim="shotgun_dash_attack"
 			dodge_state.dodge_distance=100
 			dodge_state.dodge_velocity=Vector2(600,50)
@@ -1823,7 +1848,9 @@ func call_audioplayer(sound : String) -> void:
 
 ## DODGE NEEDS WORK!!!
 func dodge(input_axis):
-
+	
+	if stagger.stagger<=1:
+		return
 	if Input.is_action_just_pressed("Dodge") and \
 	state_machine.get_active_state()!=dodge_state and \
 	state_machine.get_active_state()!=parry_success_state and \
@@ -1844,9 +1871,8 @@ func dodge(input_axis):
 					#dodge_anim_run=dodge_anim+"_roll"
 					state_machine.dispatch(&"start_dodge")
 			else:
-				if stagger.stagger>1:
-					stagger.stagger-=1
-					set_stagger()
+				if stagger.stagger<=1:
+					return
 				if dodge_state.dodge_chain==3:
 					dodge_state.dodge_chain=1
 				else:
@@ -1855,7 +1881,7 @@ func dodge(input_axis):
 				#dodge_pos_start=pc.global_position.x
 		else:
 			state_machine.dispatch(&"air_dodge")
-	
+			state_machine.change_active_state(dodge_state)
 		
 	
 	
@@ -2444,15 +2470,19 @@ func _on_animation_player_animation_finished(anim_name):
 				if is_on_floor():
 					state_machine.dispatch(&"return_to_idle")
 			"shotgun_attack_fast":
-				attack_1.attack=light_attacks[0]
-				attack_timer.start(0.1)
-				attack_timer.paused=false
+				if input_buffer_handler.buffered_input=="light_attack":
+					state_machine.dispatch(&"resume_attack")
+				else:
+					state_machine.dispatch(&"return_to_idle")
+					attack_1.attack=light_attacks[0]
+					attack_timer.start(0.1)
+					attack_timer.paused=false
 			"Heavy_Riposte":
-				
-				if  Input.has_joy_vibration(VibrationHandler.controller_id):
-					Input.start_joy_vibration(VibrationHandler.controller_id, 0.8, 1.0, 1.0)
-				if state_machine.get_active_state()==parry_success_state:
-					state_machine.change_active_state(idle)
+				if VibrationHandler.controller_id!=null:
+					if  Input.has_joy_vibration(VibrationHandler.controller_id):
+						Input.start_joy_vibration(VibrationHandler.controller_id, 0.8, 1.0, 1.0)
+					if state_machine.get_active_state()==parry_success_state:
+						state_machine.change_active_state(idle)
 			"dodge_roll", "dodge_back":
 				pass
 			_:
@@ -2615,7 +2645,7 @@ func parry_success(_parry_follow_up := "nothing", _damage := 1):
 			anim_player.play()
 			start_attack_timer(0.05)
 			knockback.x=250*face_dir
-		_:
+		_: 	
 			pass
 	hit_fx_player.play(attack_1.attack)
 	#await anim_player.animation_finished
@@ -3461,3 +3491,7 @@ func _on_parry_success_state_updated(delta: float) -> void:
 	if target!=null:
 		if target.state_machine.get_active_state()==target.clashed_state:
 			pass
+
+
+func _on_dash_attack_timer_timeout() -> void:
+	pass # Replace with function body.

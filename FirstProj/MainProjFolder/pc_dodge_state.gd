@@ -5,6 +5,7 @@ extends LimboState
 @export var hurt_box : HurtBox
 #@export var hurtbox : CollisionShape2D
 @export var stagger : Stagger
+@export var stagger_recover_timer : Timer
 @export var state_machine : LimboHSM
 @export var dodge_buffer : Timer
 @onready var dodge_chain : int = clampi(1, 1, 3)
@@ -18,7 +19,7 @@ var dodge_speed : float = 1.0
 @export var dodge_min_dist := 25.0
 
 func _enter() -> void:
-	print_debug("dodging, ", pc.dodge_anim)
+	stagger_recover_timer.paused=true
 	if not Input.is_action_pressed("special_attack"):
 		pc.dodge_anim="dodge_roll"
 		dodge_velocity=Vector2(400,0)
@@ -32,9 +33,9 @@ func _enter() -> void:
 	#pc.set_collision_layer_value(2, false)
 	pc.counter_box_collision.set_deferred("disabled", false)
 	hurt_box.active=false
-	
-	
-	
+	var _cur_stagger = stagger.stagger
+	stagger.stagger-=1
+
 	if pc.input_axis==0:
 		pc.velocity.x=dodge_velocity.x*pc.face_dir
 	else:
@@ -56,6 +57,8 @@ func _exit() -> void:
 	pc.set_collision_mask_value(15, true)
 	hurt_box.active=true
 	dodge_buffer.start(0.5)
+	stagger_recover_timer.paused=false
+	stagger_recover_timer.start()
 	
 func dodge_blend():
 	var _current_dodge=anim_player.current_animation

@@ -366,6 +366,9 @@ _data = {
 &"death": SubResource("Animation_afqy1")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2dcox"]
+size = Vector2(648, 146)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7atgd"]
 size = Vector2(643, 352)
 
@@ -432,16 +435,25 @@ rotation = 1.5707964
 scale = Vector2(0.5, 0.5)
 base = NodePath("..")
 
-[node name="BTPlayer" parent="turret_top_burst_shot" index="4" unique_id=703124380]
-monitor_performance = true
+[node name="HurtBoxTop" type="Area2D" parent="turret_top_burst_shot" unique_id=616573415 node_paths=PackedStringArray("health", "stagger", "collision")]
+collision_layer = 16
+collision_mask = 8388672
+script = ExtResource("3_k7vj7")
+health = NodePath("../../Health")
+stagger = NodePath("../../Stagger")
+collision = NodePath("HurtBoxCollisionTop")
+metadata/_custom_type_script = "uid://bet3nodk2voxv"
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=525706724 node_paths=PackedStringArray("health", "stagger", "collision")]
+[node name="HurtBoxCollisionTop" type="CollisionShape2D" parent="turret_top_burst_shot/HurtBoxTop" unique_id=89390910]
+position = Vector2(216, -2.9999962)
+shape = SubResource("RectangleShape2D_2dcox")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=525706724 node_paths=PackedStringArray("health", "stagger")]
 collision_layer = 16
 collision_mask = 8397376
 script = ExtResource("3_k7vj7")
 health = NodePath("../Health")
 stagger = NodePath("../Stagger")
-collision = NodePath("../turret_top_burst_shot/Sprite2D/turret_top/HurtBox/turret_top_collision")
 metadata/_custom_type_script = "uid://bet3nodk2voxv"
 
 [node name="HurtBoxCollision" type="CollisionPolygon2D" parent="HurtBox" unique_id=953355543]
@@ -522,11 +534,8 @@ offset_bottom = -206.0
 theme_override_font_sizes/font_size = 256
 text = "213"
 
-[connection signal="player_sighted" from="turret_top_burst_shot/VisionHandler" to="." method="_on_vision_handler_player_sighted"]
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]
 [connection signal="received_damage" from="HurtBox" to="." method="_on_hurt_box_received_damage"]
 [connection signal="health_depleted" from="Health" to="." method="_on_health_health_depleted"]
 [connection signal="staggered" from="Stagger" to="." method="_on_stagger_staggered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
-
-[editable path="turret_top_burst_shot"]

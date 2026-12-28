@@ -9177,6 +9177,7 @@ jump_handler = NodePath("../../JumpHandler")
 script = ExtResource("129_ksw0r")
 actor = NodePath("../..")
 animation_player = NodePath("../../AnimationPlayer")
+tree_active = false
 
 [node name="ATTACK" type="LimboState" parent="LimboHSM" unique_id=1935192836 node_paths=PackedStringArray("actor", "hit_box", "hurt_box", "get_player_info")]
 script = ExtResource("130_tr2pj")
@@ -9343,6 +9344,7 @@ phases = [NodePath("Phase1"), NodePath("Phase2")]
 [node name="Phase2" type="LimboState" parent="Phases" unique_id=497628344]
 
 [node name="DEBUG" type="Label" parent="." unique_id=1050773385]
+visible = false
 offset_left = -21.0
 offset_top = -50.0
 offset_right = 19.0
@@ -9370,6 +9372,7 @@ metadata/_custom_type_script = "uid://7qyekh3c2p7r"
 [connection signal="timeout" from="StaggerTimer" to="." method="_on_stagger_timer_timeout"]
 [connection signal="timeout" from="ClashTimer" to="." method="_on_clash_timer_timeout"]
 [connection signal="timeout" from="LaunchTimer" to="." method="_on_launch_timer_timeout"]
+[connection signal="attack_deflected" from="HurtBox" to="." method="_on_hurt_box_attack_deflected"]
 [connection signal="bullet_hit" from="HurtBox" to="." method="_on_hurt_box_bullet_hit"]
 [connection signal="launched" from="HurtBox" to="." method="_on_hurt_box_launched"]
 [connection signal="received_damage" from="HurtBox" to="." method="_on_hurt_box_received_damage"]

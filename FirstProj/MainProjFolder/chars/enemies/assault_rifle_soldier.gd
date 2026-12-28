@@ -486,7 +486,7 @@ func pushed_back(_force:=100):
 
 
 
-func _on_turret_shoot_bullet() -> void:
+func _on_turret_shoot_bullet(_spawn_point: Vector2) -> void:
 	if player_right:
 		shoot_handler.face_dir= 1
 	else:

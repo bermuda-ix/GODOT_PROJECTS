@@ -39,7 +39,7 @@ func _ready() -> void:
 	else:
 		turret.shoot_bullet.connect(shoot_bullet)
 
-func shoot_bullet(_spawn_point : Vector2):
+func shoot_bullet(_spawn_point : Vector2 = turret.global_position):
 	var bullet_inst : RigidBody2D = projectile.instantiate()
 	bullet_inst.set_speed(bullet_speed)
 	bullet_inst.scale_size=bullet_scale

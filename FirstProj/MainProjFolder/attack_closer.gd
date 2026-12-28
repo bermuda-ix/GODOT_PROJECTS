@@ -5,30 +5,27 @@ extends LimboState
 @export var attack_state : LimboHSM
 @export var speed : float = 100.0
 @onready var end_dash : bool = false
-@onready var dur : Timer = Timer.new()
+@export var dash_timer : Timer = null
+@export var dash_timer_dur : float = 0.3
 @onready var closing_dir : Vector2 = Vector2.RIGHT
 
 signal dur_timeout
 
 func _ready() -> void:
-	add_child(dur)
-	dur.autostart=false
-	dur.one_shot=true
-	dur.ignore_time_scale=false
-	dur.timeout.connect(_on_dur_timeout)
+	assert(dash_timer!=null)
 
 func _enter() -> void:
 	
 
 	anim_player.play("Attack_Closer_Begin")
-	dur.start(0.3)
+	dash_timer.start(dash_timer_dur)
 
 func _update(delta: float) -> void:
 	actor.velocity=closing_dir*speed
 	#if actor.velocity.x==0:
 		#print_debug("sum ting wong")
 	if end_dash:
-		attack_state.dispatch(&"dash_attack")
+		attack_state.dispatch(&"closer_end")
 		
 
 func _exit() -> void:
@@ -48,4 +45,8 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 
 
 func _on_dur_timeout() -> void:
+	end_dash=true
+
+
+func _on_dash_attack_timer_timeout() -> void:
 	end_dash=true

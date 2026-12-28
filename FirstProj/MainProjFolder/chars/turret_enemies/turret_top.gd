@@ -51,7 +51,6 @@ const BALL_PROCETILE = preload("res://Component/ball_procetile.tscn")
 @onready var stagger: LimboState = $LimboHSM/Stagger
 @onready var health: Health = $Health
 
-@onready var hurt_box: HurtBox = $Sprite2D/turret_top/HurtBox
 
 
 @export_group("Turret Behavior")
@@ -84,7 +83,7 @@ func _ready():
 	shooting_tree.blackboard.set_var("ammo_amount", turret.ammo_count)
 	_init_state_machine()
 	player_tracking.target_position=Vector2(vision_handler.vision_range,0)
-	debug.text=str(state_machine.get_active_state())
+	#debug.text=str(state_machine.get_active_state())
 	gpu_particles_2d.process_material.scale
 	if base!=null:
 		player_tracker_pivot.scale.x*=(1/base.scale.x)
@@ -102,7 +101,7 @@ func _process(_delta):
 	var player_track_angle_wrap=wrapf(player_tracker_pivot.rotation, 0, 2*PI)
 	heating_up_visual()
 	bt_player.blackboard.set_var("attack_mode", true)
-	debug.text=str(state_machine.get_active_state())
+	#debug.text=str(state_machine.get_active_state())
 	debug.visible=true
 	shoot_handler.bullet_rotation=sprite_2d.global_rotation_degrees
 	bullet_dir=shoot_handler.rotation_to_direction(sprite_2d.global_rotation_degrees)
@@ -113,8 +112,9 @@ func _process(_delta):
 func _physics_process(delta: float) -> void:
 	if world_tracker.is_colliding():
 		pass
-	hurt_box.position=Vector2.ZERO
-	assert(hurt_box.position==Vector2.ZERO)
+
+	debug.global_position= Vector2(self.global_position.x, self.global_position.y-100)
+	#assert(hurt_box.position==Vector2.ZERO)
 	
 
 func _init_state_machine():

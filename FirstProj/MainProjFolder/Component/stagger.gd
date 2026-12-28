@@ -38,6 +38,7 @@ func set_stagger(value: int):
 		
 	var clamped_value = clampi(value, 0, max_stagger)
 	
+
 	if clamped_value != stagger:
 		var difference = clamped_value - stagger
 		stagger = value
@@ -53,7 +54,8 @@ func set_stagger(value: int):
 			staggered.emit()
 			Events.camera_shake.emit(2,20)
 	else:
-		print_debug("sum ting wong")
+		pass
+		#print_debug("sum ting wong")
 		
 func get_stagger() -> int:
 	return stagger
