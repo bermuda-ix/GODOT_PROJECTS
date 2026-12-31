@@ -903,6 +903,7 @@ func jump(input_axis, delta):
 			elif input_axis==0:
 				velocity.x=0
 			input_buffer_handler.jump_buffered=false
+			input_buffer_handler.input_consumed()
 			if not reload_timer.is_stopped():
 				reload_timer.stop()
 			state_machine.dispatch(&"start_jumping")
@@ -1194,21 +1195,21 @@ func attack_handler():
 	 or (attack_state.get_active_state()==attack_1):
 		return
 	
-	if not dash_attack_timer.is_stopped():
-		if Input.is_action_just_pressed("attack"):
-			hit_box.clash_active=true
-			if target!=null:
-				attack_closer.speed=500
-				if target.is_on_floor():
-					attack_closer.closing_dir= global_position.direction_to(Vector2(target.global_position.x, global_position.y))
-				else:
-					attack_closer.closing_dir= global_position.direction_to(target.global_position)
-				closing_attack()
-				return
-			else:
-				attack_closer.closing_dir= global_position.direction_to(global_position+Vector2(250*-face_dir, 0))
-				closing_attack()
-	
+	#if not dash_attack_timer.is_stopped():
+	#	if Input.is_action_just_pressed("attack"):
+	#		hit_box.clash_active=true
+	#		if target!=null:
+	#			attack_closer.speed=500
+	#			if target.is_on_floor():
+	#				attack_closer.closing_dir= global_position.direction_to(Vector2(target.global_position.x, global_position.y))
+	#			else:
+	#				attack_closer.closing_dir= global_position.direction_to(target.global_position)
+	#			closing_attack()
+	#			return
+	#		else:
+	#			attack_closer.closing_dir= global_position.direction_to(global_position+Vector2(250*-face_dir, 0))
+	#			closing_attack()
+	#
 	###Begin Attack. Hold start of attack, charges up power if clash power greater than one
 	if Input.is_action_pressed("attack"):
 		#print_debug(state_machine.get_active_state())
@@ -2433,11 +2434,6 @@ func _on_animation_player_animation_finished(anim_name):
 				#attack_timer.start(0.1)
 				combo_state=ComboStates.SPC_ATK_BACK
 				return
-		#if atk_chain < 2:
-			#atk_chain += 1
-		#elif atk_chain >=2:
-			#atk_chain = 0
-			#attack_combo = "Attack"
 			"Attack_Dash":
 				attack_timer.start(.1)
 				attack_timer.paused=false
@@ -2472,6 +2468,7 @@ func _on_animation_player_animation_finished(anim_name):
 			"shotgun_attack_fast":
 				if input_buffer_handler.buffered_input=="light_attack":
 					state_machine.dispatch(&"resume_attack")
+					input_buffer_handler.input_consumed()
 				else:
 					state_machine.dispatch(&"return_to_idle")
 					attack_1.attack=light_attacks[0]
@@ -2485,16 +2482,23 @@ func _on_animation_player_animation_finished(anim_name):
 						state_machine.change_active_state(idle)
 			"dodge_roll", "dodge_back":
 				pass
+				
 			_:
 				#attack_1.attack=light_attacks[0]
 				#attack_timer.start(0.1)
 				attack_timer.paused=false
 				heavy_attack_flag=false
 				
-		
-				
 				if state_machine.get_previous_active_state()==flip_state:
 					state_machine.dispatch(&"jump_out")
+	if input_buffer_handler.buffered_input=="light_attack":
+		match anim_name:
+			"shotgun_attack", "shotgun_attack_fast":
+				closing_attack()
+				print_debug("closing_buffered_consumed")
+				input_buffer_handler.input_consumed()
+					
+					
 	if anim_name=="landed":
 		state_machine.dispatch(&"return_to_idle")
 				
@@ -2548,7 +2552,7 @@ func _on_attack_timer_timeout():
 		#state_machine.dispatch(&"return_to_idle")
 	elif state_machine.get_active_state()==parry_success_state:
 		state_machine.dispatch(&"clash_return_to_idle")
-		
+	input_buffer_handler.input_consumed()
 	atk_chain = 0
 	attack_combo = "Attack"
 	attack_1.attack = "Attack"

@@ -2586,7 +2586,7 @@ tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_f2824"]
 resource_name = "shotgun_aim"
-length = 0.6
+length = 0.5
 markers = [{
 "color": Color(1, 1, 1, 1),
 "name": &"clash_0",
@@ -2598,19 +2598,19 @@ markers = [{
 }, {
 "color": Color(1, 1, 1, 1),
 "name": &"clash_2",
-"time": 0.26666668
+"time": 0.2
 }, {
 "color": Color(1, 1, 1, 1),
 "name": &"clash_3",
-"time": 0.39999998
+"time": 0.3
 }, {
 "color": Color(1, 1, 1, 1),
 "name": &"clash_4",
-"time": 0.5
+"time": 0.4
 }, {
 "color": Color(1, 1, 1, 1),
 "name": &"clash_5",
-"time": 0.6
+"time": 0.49999997
 }]
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -2619,7 +2619,7 @@ tracks/0/path = NodePath("SpAtkHitBox/SpAtkCone:polygon")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [PackedVector2Array(0, 0, 36, 11, 36, -11), PackedVector2Array(0, 0, 327.46124, 3.0979438, 327.44983, -4.2806306)]
@@ -2631,7 +2631,7 @@ tracks/1/path = NodePath("SpreadBoundary1:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.6),
+"times": PackedFloat32Array(0, 0.099999994, 0.5),
 "transitions": PackedFloat32Array(1.3, 0.1, 1),
 "update": 0,
 "values": [0.0, 0.08726646259971647, 0.2879793265790644]
@@ -2643,7 +2643,7 @@ tracks/2/path = NodePath("SpreadBoundary2:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.6),
+"times": PackedFloat32Array(0, 0.099999994, 0.5),
 "transitions": PackedFloat32Array(1.3, 0.1, 1),
 "update": 0,
 "values": [0.5934119, 0.5061454830783556, 0.3141592653589793]
@@ -2655,7 +2655,7 @@ tracks/3/path = NodePath("SpreadBoundary1/Sprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.6),
+"times": PackedFloat32Array(0, 0.099999994, 0.5),
 "transitions": PackedFloat32Array(0.29730183, 0.1, 1),
 "update": 0,
 "values": [Vector2(142.01239, -46.55339), Vector2(142.01239, -46.55339), Vector2(145.869, -47.707973)]
@@ -2667,7 +2667,7 @@ tracks/4/path = NodePath("SpreadBoundary2/Sprite2D:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.6),
+"times": PackedFloat32Array(0, 0.099999994, 0.5),
 "transitions": PackedFloat32Array(0.22531268, 0.1, 1),
 "update": 0,
 "values": [Vector2(150.59106, -48.531025), Vector2(150.59106, -48.531025), Vector2(161.35368, -51.75311)]
@@ -2679,7 +2679,7 @@ tracks/5/path = NodePath("SpreadBoundary1/Sprite2D:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.6),
+"times": PackedFloat32Array(0, 0.099999994, 0.5),
 "transitions": PackedFloat32Array(0.51763237, 0.1, 1),
 "update": 0,
 "values": [Vector2(1, 1.3186259), Vector2(1.137, 1.5), Vector2(1, 3.762803)]
@@ -2691,7 +2691,7 @@ tracks/6/path = NodePath("SpreadBoundary2/Sprite2D:scale")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0, 0.26666668, 0.6),
+"times": PackedFloat32Array(0, 0.099999994, 0.5),
 "transitions": PackedFloat32Array(0.5176325, 0.1, 1),
 "update": 0,
 "values": [Vector2(1, 1.3018667), Vector2(1.152, 1.5), Vector2(1, 3.7381775)]
@@ -2727,7 +2727,7 @@ tracks/9/path = NodePath("SpreadBoundary2/Sprite2D:self_modulate")
 tracks/9/interp = 1
 tracks/9/loop_wrap = true
 tracks/9/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(2.4622886, 1),
 "update": 0,
 "values": [Color(2.454227, 2.454227, 2.454227, 1), Color(10.5787325, 10.5787325, 10.5787325, 1)]
@@ -2739,7 +2739,7 @@ tracks/10/path = NodePath("SpreadBoundary1/Sprite2D:self_modulate")
 tracks/10/interp = 1
 tracks/10/loop_wrap = true
 tracks/10/keys = {
-"times": PackedFloat32Array(0, 0.6),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(2.4622886, 1),
 "update": 0,
 "values": [Color(2.454227, 2.454227, 2.454227, 1), Color(10.5787325, 10.5787325, 10.5787325, 1)]
@@ -2751,7 +2751,7 @@ tracks/11/path = NodePath("../../ShootHandler:tracker_round")
 tracks/11/interp = 1
 tracks/11/loop_wrap = true
 tracks/11/keys = {
-"times": PackedFloat32Array(0.6),
+"times": PackedFloat32Array(0.5),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
@@ -11481,6 +11481,18 @@ tracks/94/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/95/type = "value"
+tracks/95/imported = false
+tracks/95/enabled = true
+tracks/95/path = NodePath("InputBufferHandler:light_attack_buffer_ready")
+tracks/95/interp = 1
+tracks/95/loop_wrap = true
+tracks/95/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_0eycj"]
 resource_name = "Ranged_Riposte"
@@ -12996,7 +13008,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_on8rs"]
 resource_name = "shotgun_attack"
-length = 0.53333336
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -13237,10 +13249,22 @@ tracks/18/keys = {
 "method": &"call_audioplayer"
 }]
 }
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("InputBufferHandler:light_attack_buffer_ready")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_okwur"]
 resource_name = "shotgun_attack_fast"
-length = 0.23333333
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -13442,6 +13466,18 @@ tracks/15/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("InputBufferHandler:light_attack_buffer_ready")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_ai7hj"]
@@ -19229,10 +19265,11 @@ shotty = NodePath("../AnimatedSprite2D/Shotty")
 look_with_gamepad = true
 metadata/_custom_type_script = "uid://drdulynh613wk"
 
-[node name="InputBufferHandler" type="Node" parent="." unique_id=1887390533 node_paths=PackedStringArray("floor_detector", "input_timer")]
+[node name="InputBufferHandler" type="Node" parent="." unique_id=1887390533 node_paths=PackedStringArray("floor_detector", "input_timer", "animation_player")]
 script = ExtResource("259_np862")
 floor_detector = NodePath("../AnimatedSprite2D/FloorDetector")
 input_timer = NodePath("InputTimer")
+animation_player = NodePath("../AnimationPlayer")
 metadata/_custom_type_script = "uid://fvxniba4qgax"
 
 [node name="InputTimer" type="Timer" parent="InputBufferHandler" unique_id=2048522016]
@@ -19419,12 +19456,13 @@ anim_player = NodePath("../../AnimationPlayer")
 shotty_anim_player = NodePath("../../AnimatedSprite2D/Shotty/ShottyAnimationPlayer")
 clash_power = NodePath("../../ClashPower")
 
-[node name="SpecialAttack" type="LimboState" parent="StateMachine" unique_id=1245630320 node_paths=PackedStringArray("anim_player", "shotty_anim_player", "state_machine", "pc")]
+[node name="SpecialAttack" type="LimboState" parent="StateMachine" unique_id=1245630320 node_paths=PackedStringArray("anim_player", "shotty_anim_player", "state_machine", "pc", "input_buffer_handler")]
 script = ExtResource("104_ctchq")
 anim_player = NodePath("../../AnimationPlayer")
 shotty_anim_player = NodePath("../../AnimatedSprite2D/Shotty/ShottyAnimationPlayer")
 state_machine = NodePath("..")
 pc = NodePath("../..")
+input_buffer_handler = NodePath("../../InputBufferHandler")
 
 [node name="ParryState" type="LimboState" parent="StateMachine" unique_id=928161267 node_paths=PackedStringArray("anim_player", "pc")]
 script = ExtResource("96_xqicc")
